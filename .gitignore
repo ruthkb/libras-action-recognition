@@ -1,0 +1,12 @@
+# Videos, landmarks, trajectories, models and checkpoints: never committed (dataset licences, size, privacy)
+data/
+.venv/
+__pycache__/
+*.pyc
+*.mp4
+*.avi
+*.mov
+*.joblib
+*.pt
+*.task
+results/_*.log

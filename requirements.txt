@@ -1,0 +1,10 @@
+# Python 3.11-3.13
+numpy>=2.0
+opencv-contrib-python>=4.8   # contrib build: cv2.legacy.TrackerTLD for the 2015 pipeline
+scikit-learn>=1.4
+scikit-image>=0.22
+joblib>=1.3
+mediapipe>=0.10.14           # Tasks API (HandLandmarker, PoseLandmarker)
+torch>=2.2
+requests>=2.31
+remotezip>=0.12              # reads members of the Zenodo zips with HTTP range requests

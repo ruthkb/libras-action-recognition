@@ -1,0 +1,22 @@
+{
+  "machine": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel (16 logical CPUs), CPU only",
+  "videos": [
+    "minds__s01__acontecer__01",
+    "minds__s01__barulho__02",
+    "minds__s02__banco__03",
+    "minds__s05__aproveitar__04",
+    "minds__s06__amarelo__05",
+    "minds__s08__aluno__01"
+  ],
+  "frames": 807,
+  "original": {
+    "ms_per_frame": 123.90601610904686,
+    "fps": 8.070633141169859,
+    "ms_per_sign_classify": 26.26919999981207
+  },
+  "modern": {
+    "ms_per_frame": 148.4848602230482,
+    "fps": 6.734693345152083,
+    "ms_per_sign_classify": 19.287016666870233
+  }
+}
