@@ -67,8 +67,16 @@ No HOG/SVM training code survived. It also predates the final results by ten day
 ### 5. Trajectory drawing [F][M][C]
 - The centres of the tracked boxes are joined by line segments **2 px** thick. The last **200** points are kept **[C]**
   (`Trajectory.init(200)`, from OpenTLD's `Trajectory.h`).
+- **The author modified `motld`'s `getDebugImage`**, which feeds the trajectory **[C]**. A box centre is added only when
+  the tracked box is **at least 140 px wide** and the object index is **> 2**. All objects feed **one** shared
+  trajectory, and frames without a defined box add a gap. In effect this filters out TLD's small, low-confidence
+  re-detections before they reach the trajectory image.
 - The trajectory is drawn over the output video, which also gets the convex hull and the hand contours **[F][M]**.
-- It is also saved as a separate **trajectory image**: white lines on a black 1280×720 canvas **[D]** (see `data/train/*.jpg`).
+- It is also saved as a separate **trajectory image**. Two formats survive **[D]**:
+  - `data/train/*.jpg`: white lines on a black 1280×720 canvas, as `handtld.cpp` draws them;
+  - `result/<class>/<NN>.png`: **the 250 images the final classifier used**, 10 classes × 25. These are **256×256, dark
+    lines on a white background**, with the second hand drawn in **grey**. They are smooth and consistent within a
+    class. The step that turned the raw trajectory into this form did not survive.
 
 ### 6. Features: HOG on the trajectory image [F][M]
 - **HOG** descriptor (Dalal & Triggs, 2005) computed **on the trajectory image** **[F][M]**.
@@ -133,6 +141,35 @@ the one-sample difference is a spreadsheet slip. Pooled per-class recall from th
 
 An earlier run (*testes 12*, two folds of 20 samples) scored 14/20 and 15/20.
 
+### Check: the rebuilt HOG + SVM on the real 2015 trajectory images
+
+`scripts/eval_2015_trajectories.py` runs steps 6–7 of this repository on the 250 surviving `result/` images:
+
+| Features | Random 5-fold | 5-fold by take blocks (01–05, 06–10, …) |
+|---|---|---|
+| Rebuild's HOG (`original/train_eval.py`) | **85.6 %** | 81.2 % |
+| OpenCV default `HOGDescriptor` | 85.2 % | 84.4 % |
+| *2015 reported* | *89.2 %* | |
+
+So the classifier half is close to the original.
+
+### Check: the original C++ code (handtld + motld) on MINDS-Libras
+
+`original_cpp/` compiles the author's 2015 `handtld.cpp` against motld, including her `getDebugImage` filter, in
+Ubuntu 18.04 / OpenCV 3.2, and runs it on video files (`scripts/run_motld.py`). On the 250 MINDS-Libras videos:
+
+- 15 runs did not finish (out of memory or hours without ending). New trackers are added on every frame while
+  object 0 is lost, and they are never removed. Eight of these runs are *barulho*, five *banheiro*.
+- **157 of the 235 trajectories are empty.** Signer-independent accuracy is **9.6 %**, which is chance
+  (`results/original_cpp_minds.json`).
+
+The likely main cause is protocol, not code. The 2015 program learns the background from the first 50 frames and
+then freezes it, so it assumes an **empty scene** at the start. In MINDS-Libras, and in the surviving 2015 `.avi`
+files, which are output recordings, the person is already in frame. The person then becomes "background" and almost
+nothing reaches the tracker. The other constants (contour ≥ 5000 px, ROI mass > 140000, 200 px boxes, width ≥ 140)
+were also tuned to the 2015 camera and distance. The drop on MINDS-Libras comes from steps 1–5 (tracking and the
+trajectory image) and from the data, not from HOG + SVM.
+
 ## What was tried and dropped
 
 - **Haar cascades for hand detection** (`haar2/`, 14 Nov 2015 **[D]**). The folder holds hand, fist and face cascades.
@@ -149,6 +186,7 @@ An earlier run (*testes 12*, two folds of 20 samples) scored 14/20 and 15/20.
 | `Amount()` reads the greyscale ROI as if it had 3 channels | Sums the greyscale ROI |
 | `motld` multi-object TLD (C++, GPLv3), at full resolution | OpenCV contrib `cv2.legacy.TrackerTLD`, one per hand. It runs at half resolution because it costs ~0.7 s per hand per frame at 1280×720; boxes are scaled back |
 | Input from the webcam (`cap.open(0)`) | Video files, resized to 1280×720; the webcam works through `translate.py 0` |
+| Trajectory points only from boxes ≥ 140 px wide, objects with index > 2, one shared trajectory (modified `getDebugImage`) | **Not reproduced in the first run (2026-12-09).** Every tracked centre was added, and each hand had its own line. This was missed when reading the source and is the main suspect for the low accuracy |
 
 ## References (as cited in [M])
 
