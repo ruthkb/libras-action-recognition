@@ -126,6 +126,18 @@ questions on different data.
 
 [`modern/FOUNDATION_MODELS.md`](modern/FOUNDATION_MODELS.md) covers what video foundation models and VLMs would change.
 
+## Live demo in the browser
+
+[`web/`](web/README.md) runs the modern pipeline on your webcam, on the device: nothing is uploaded. It has three
+modes:
+
+- **full translation**: the word plus the hand paths, as the 2015 prototype drew them;
+- **background removal**: the 2026 segmenter side by side with the 2015 background subtraction;
+- **hand tracking**.
+
+Its features and GRU are checked against the Python ones, with the same predictions on test clips. Run it with
+`python -m http.server 8766` from the repository root, then open <http://127.0.0.1:8766/web/>.
+
 ## How to run
 
 Python 3.11–3.13, CPU only. A GPU is not needed.
@@ -177,8 +189,10 @@ modern/train_eval.py       bidirectional GRU over 32 resampled frames, same fold
 modern/FOUNDATION_MODELS.md  what video foundation models and VLMs would change
 common/dataset.py          video index, sign/signer choice, the two fold protocols
 translate.py               video or webcam in, annotated video out
+web/                       live browser demo (MediaPipe JS + the GRU in plain JavaScript), static files
 scripts/                   dataset fetch, webcam recorder, latency benchmark, comparison table,
                            eval_2015_trajectories.py (classifier on the real 2015 images), run_motld.py (C++ on MINDS)
+                           export_web.py (weights for web/), export_check_frames.py (frames for web/check.html)
 results/                   JSON per pipeline and COMPARISON.md (committed; small)
 ```
 

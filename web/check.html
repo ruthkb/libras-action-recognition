@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>web/ fidelity check</title>
+<style>body{font:14px/1.5 ui-monospace,monospace;margin:2rem;white-space:pre-wrap}</style>
+</head>
+<body>
+<p>Developer check, not part of the demo. Serve the repository root (<code>python -m http.server 8766</code>) and
+open <code>/web/check.html</code>. It needs the local MINDS-Libras videos and the Python landmark cache in
+<code>data/</code>.</p>
+<p>1. web/gru.js against PyTorch logits (model/golden.json).<br>
+2. web/features.js against modern/landmarks.py on the same frames (export them first with scripts/export_check_frames.py) (?clips=key1,key2&amp;delegate=CPU|GPU).</p>
+<div id="log"></div>
+<script type="module">
+import { loadGRU, softmax } from "./gru.js";
+import { createDetectors, frameFeatures, normalise, resample, PROC_W, PROC_H, FEAT_DIM } from "./features.js";
+
+const log = (s) => { document.getElementById("log").textContent += s + "\n"; console.log(s); };
+const q = new URLSearchParams(location.search);
+window.checkResult = {};
+
+async function loadNpy(url) {
+  const buf = await (await fetch(url)).arrayBuffer();
+  const dv = new DataView(buf), hl = dv.getUint16(8, true);
+  const header = new TextDecoder().decode(new Uint8Array(buf, 10, hl));
+  const shape = header.match(/\((\d+), (\d+)\)/).slice(1).map(Number);
+  const data = new Float32Array(buf, 10 + hl);
+  return Array.from({ length: shape[0] }, (_, i) => data.subarray(i * shape[1], (i + 1) * shape[1]));
+}
+
+// Frames decoded by Python (cv2 + INTER_AREA to 1280x720, exactly as modern/landmarks.py), exported as PNG to
+// data/cache/web_check/<key>/NNNN.png. Same pixels in both, so only MediaPipe JS vs Python is compared.
+async function frameFeaturesFromPngs(det, key) {
+  const dir = `../data/cache/web_check/${key}/`;
+  const n = +(await (await fetch(dir + "n.txt")).text());
+  const feats = [];
+  for (let i = 0; i < n; i++) {
+    const img = await createImageBitmap(await (await fetch(dir + String(i).padStart(4, "0") + ".png")).blob());
+    const ts = 33 * (i + 1);
+    feats.push(frameFeatures(det.hands.detectForVideo(img, ts), det.pose.detectForVideo(img, ts)));
+    img.close();
+  }
+  return feats;
+}
+
+(async () => {
+  const gru = await loadGRU("model/");
+  const golden = await (await fetch("model/golden.json")).json();
+  let worst = 0, agree = 0;
+  for (const g of golden) {
+    const out = gru.run(g.x.map((r) => Float32Array.from(r)));
+    worst = Math.max(worst, ...out.map((v, i) => Math.abs(v - g.logits[i])));
+    agree += out.indexOf(Math.max(...out)) === g.logits.indexOf(Math.max(...g.logits));
+  }
+  log(`GRU: ${golden.length} clips, max |logit diff| ${worst.toExponential(2)}, argmax agree ${agree}/${golden.length}`);
+  window.checkResult.gru = { worst, agree, n: golden.length };
+
+  const clips = (q.get("clips") || "minds__s01__aluno__01,minds__s06__cinco__03,minds__s08__banheiro__02").split(",");
+  window.checkResult.clips = [];
+  for (const key of clips) {
+    // a fresh extractor per clip, as video_to_landmarks() in Python (timestamps restart, no tracking carry-over)
+    const det = await createDetectors({ delegate: q.get("delegate") || "CPU", segmenter: false });
+    const t0 = performance.now();
+    const js = await frameFeaturesFromPngs(det, key);
+    det.hands.close(); det.pose.close();
+    const ms = (performance.now() - t0) / js.length;
+    const py = await loadNpy(`../data/cache/modern/landmarks/${key}.npy`);
+    const n = Math.min(js.length, py.length);
+    let presAgree = 0, presTot = 0, handErr = 0, handN = 0, poseErr = 0, poseN = 0;
+    for (let i = 0; i < n; i++) {
+      for (let s = 0; s < 2; s++) {
+        const a = js[i][FEAT_DIM - 2 + s] > 0, b = py[i][FEAT_DIM - 2 + s] > 0;
+        presTot++; presAgree += a === b;
+        if (a && b) for (let j = 0; j < 21; j++) {
+          const o = 14 + s * 63 + 3 * j;
+          handErr += Math.hypot(js[i][o] - py[i][o], js[i][o + 1] - py[i][o + 1]); handN++;
+        }
+      }
+      for (let k = 0; k < 7; k++) { poseErr += Math.hypot(js[i][2 * k] - py[i][2 * k], js[i][2 * k + 1] - py[i][2 * k + 1]); poseN++; }
+    }
+    const pj = softmax(gru.run(resample(normalise(js))));
+    const pp = softmax(gru.run(resample(normalise(py))));
+    const top = (p) => gru.classes[p.indexOf(Math.max(...p))];
+    const r = {
+      key, frames: [js.length, py.length], ms_per_frame: +ms.toFixed(1),
+      presence_agree: +(presAgree / presTot).toFixed(3),
+      hand_err_px: +((handErr / Math.max(handN, 1)) * PROC_W).toFixed(2),
+      pose_err_px: +((poseErr / poseN) * PROC_W).toFixed(2),
+      pred_js: top(pj), p_js: +Math.max(...pj).toFixed(3), pred_py: top(pp), p_py: +Math.max(...pp).toFixed(3),
+    };
+    window.checkResult.clips.push(r);
+    log(JSON.stringify(r));
+  }
+  window.checkResult.done = true;
+  log("done");
+})().catch((e) => { log("ERROR " + e.stack); window.checkResult.error = String(e); });
+</script>
+</body>
+</html>

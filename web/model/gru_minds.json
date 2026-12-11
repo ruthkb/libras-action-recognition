@@ -1,0 +1,147 @@
+{
+ "classes": [
+  "acontecer",
+  "aluno",
+  "amarelo",
+  "america",
+  "aproveitar",
+  "bala",
+  "banco",
+  "banheiro",
+  "barulho",
+  "cinco"
+ ],
+ "T": 32,
+ "feat_dim": 142,
+ "pose_idx": [
+  0,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16
+ ],
+ "hidden": 128,
+ "tensors": [
+  {
+   "name": "inp.0.weight",
+   "shape": [
+    128,
+    142
+   ],
+   "offset": 0,
+   "length": 18176
+  },
+  {
+   "name": "inp.0.bias",
+   "shape": [
+    128
+   ],
+   "offset": 18176,
+   "length": 128
+  },
+  {
+   "name": "inp.1.weight",
+   "shape": [
+    128
+   ],
+   "offset": 18304,
+   "length": 128
+  },
+  {
+   "name": "inp.1.bias",
+   "shape": [
+    128
+   ],
+   "offset": 18432,
+   "length": 128
+  },
+  {
+   "name": "gru.weight_ih_l0",
+   "shape": [
+    384,
+    128
+   ],
+   "offset": 18560,
+   "length": 49152
+  },
+  {
+   "name": "gru.weight_hh_l0",
+   "shape": [
+    384,
+    128
+   ],
+   "offset": 67712,
+   "length": 49152
+  },
+  {
+   "name": "gru.bias_ih_l0",
+   "shape": [
+    384
+   ],
+   "offset": 116864,
+   "length": 384
+  },
+  {
+   "name": "gru.bias_hh_l0",
+   "shape": [
+    384
+   ],
+   "offset": 117248,
+   "length": 384
+  },
+  {
+   "name": "gru.weight_ih_l0_reverse",
+   "shape": [
+    384,
+    128
+   ],
+   "offset": 117632,
+   "length": 49152
+  },
+  {
+   "name": "gru.weight_hh_l0_reverse",
+   "shape": [
+    384,
+    128
+   ],
+   "offset": 166784,
+   "length": 49152
+  },
+  {
+   "name": "gru.bias_ih_l0_reverse",
+   "shape": [
+    384
+   ],
+   "offset": 215936,
+   "length": 384
+  },
+  {
+   "name": "gru.bias_hh_l0_reverse",
+   "shape": [
+    384
+   ],
+   "offset": 216320,
+   "length": 384
+  },
+  {
+   "name": "head.1.weight",
+   "shape": [
+    10,
+    256
+   ],
+   "offset": 216704,
+   "length": 2560
+  },
+  {
+   "name": "head.1.bias",
+   "shape": [
+    10
+   ],
+   "offset": 219264,
+   "length": 10
+  }
+ ],
+ "source": "modern/train_eval.py final model, trained on all 250 MINDS-Libras clips"
+}

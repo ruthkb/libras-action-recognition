@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Libras, live: 2015 vs 2026</title>
+<meta name="description" content="Try Libras sign recognition in your browser: hand tracking, background removal and full translation. The video never leaves your device.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <p class="kicker">Libras · live demo · runs in your browser</p>
+    <h1>Sign to your webcam</h1>
+    <p class="lede">The 2026 pipeline (MediaPipe landmarks + a 219 k-parameter GRU) reads ten Libras signs. The
+      2015 background subtraction is here too, so you can see why the old method needed an empty room.
+      <strong>Your video never leaves this device:</strong> everything runs locally, nothing is uploaded or stored.</p>
+  </header>
+
+  <nav class="modes" role="tablist" aria-label="Filter">
+    <button role="tab" data-mode="translate" aria-selected="true">Full translation</button>
+    <button role="tab" data-mode="background" aria-selected="false">Background removal</button>
+    <button role="tab" data-mode="tracking" aria-selected="false">Hand tracking</button>
+  </nav>
+
+  <section class="stage">
+    <div class="plate">
+      <canvas id="view" width="1280" height="720" aria-label="Camera view with overlays"></canvas>
+      <div id="overlay" class="overlay" aria-live="polite"></div>
+      <div id="start" class="start">
+        <button id="startBtn" class="primary">Turn on the camera</button>
+        <p>Needs camera permission. Works best in good light, with your upper body in frame.</p>
+        <label class="file">or use a video file <input id="fileInput" type="file" accept="video/*"></label>
+      </div>
+    </div>
+
+    <aside class="panel">
+      <div data-show="translate">
+        <button id="signBtn" class="primary" disabled>Sign <kbd>Space</kbd></button>
+        <p class="hint">Press, wait for the countdown, then sign one word within 4 s. Start and end with your hands down,
+          as in the training videos.</p>
+        <ol id="top3" class="top3" aria-live="polite"></ol>
+      </div>
+      <div data-show="background" hidden>
+        <div class="switch" role="radiogroup" aria-label="Method">
+          <button role="radio" data-bg="2026" aria-checked="true">2026 · segmentation</button>
+          <button role="radio" data-bg="2015" aria-checked="false">2015 · background subtraction</button>
+        </div>
+        <p class="hint" data-bg-hint="2026">A pretrained person segmenter separates you from any background, from the
+          first frame.</p>
+        <p class="hint" data-bg-hint="2015" hidden>As in 2015: the background is learned from the first 50 frames,
+          then frozen. <strong>Step out of the frame</strong> while it learns, then come back. Anything that was there
+          while it learned becomes "background", which is why it failed on public datasets.</p>
+        <button id="relearnBtn" class="ghost" hidden>Learn the background again</button>
+      </div>
+      <div data-show="tracking" hidden>
+        <p class="hint">21 landmarks per hand, plus the path of each hand: the trajectory the 2015 system drew, now
+          from a detector instead of a tracker that drifts.</p>
+        <button id="clearBtn" class="ghost">Clear the path</button>
+      </div>
+      <p id="status" class="status">Camera off.</p>
+    </aside>
+  </section>
+
+  <section class="signs">
+    <h2>The ten signs it knows</h2>
+    <p class="hint">Landmarks from one MINDS-Libras take per sign (no video), mirrored to match your camera view.
+      Click one to enlarge.</p>
+    <div id="signGrid" class="grid"></div>
+  </section>
+
+  <footer>
+    <p><strong>What to expect.</strong> Trained on 250 clips of 5 signers in one studio (MINDS-Libras). 94.8 % on signers
+      it had never seen, in that studio. Webcam accuracy has not been measured: lighting, framing and signing speed
+      all matter.</p>
+    <p>Models: MediaPipe Hand Landmarker, Pose Landmarker (lite) and Selfie Segmenter (Google, Apache-2.0).
+      Signs and reference landmarks: MINDS-Libras, Rezende, Almeida &amp; Guimarães, <em>Neural Computing and
+      Applications</em> 2021, CC BY 4.0.</p>
+  </footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
