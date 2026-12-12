@@ -47,16 +47,19 @@
           <button role="radio" data-bg="2015" aria-checked="false">2015 · background subtraction</button>
         </div>
         <p class="hint" data-bg-hint="2026">A pretrained person segmenter separates you from any background, from the
-          first frame.</p>
+          first frame. Each hand and its path are drawn over the cut-out.</p>
         <p class="hint" data-bg-hint="2015" hidden>As in 2015: the background is learned from the first 50 frames,
           then frozen. <strong>Step out of the frame</strong> while it learns, then come back. Anything that was there
-          while it learned becomes "background", which is why it failed on public datasets.</p>
+          while it learned becomes "background", which is why it failed on public datasets. The hands and their path are drawn
+          in the 2015 style; the points come from today's hand detector, because the 2015 tracker does not run in a
+          browser.</p>
         <button id="relearnBtn" class="ghost" hidden>Learn the background again</button>
+        <button class="ghost" data-clear>Clear the path</button>
       </div>
       <div data-show="tracking" hidden>
         <p class="hint">21 landmarks per hand, plus the path of each hand: the trajectory the 2015 system drew, now
           from a detector instead of a tracker that drifts.</p>
-        <button id="clearBtn" class="ghost">Clear the path</button>
+        <button id="clearBtn" class="ghost" data-clear>Clear the path</button>
       </div>
       <p id="status" class="status">Camera off.</p>
     </aside>

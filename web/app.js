@@ -8,6 +8,7 @@ const HAND_EDGES = [[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10]
   [9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
 const POSE_EDGES = [[1,2],[1,3],[3,5],[2,4],[4,6]];   // indices into POSE_IDX: shoulders, elbows, wrists
 const HAND_COLOURS = ["#14a39a", "#d99a1e"];          // slot 0 / slot 1
+const HAND_COLOURS_2015 = ["#d99a1e", "#d99a1e80"];   // 2015 look: one amber path, the second hand fainter
 const RECORD_MS = 4400;                               // MINDS-Libras clips: median 132 frames at 30 fps
 const BG_LEARN_FRAMES = 50, BG_W = 320, BG_H = 180;   // 2015: MOG2 learns 50 frames, then learningRate 0
 
@@ -29,7 +30,7 @@ document.querySelectorAll(".switch button").forEach((b) => b.addEventListener("c
 $("#startBtn").addEventListener("click", () => start());
 $("#fileInput").addEventListener("change", (e) => e.target.files[0] && start(e.target.files[0]));
 $("#signBtn").addEventListener("click", startSign);
-$("#clearBtn").addEventListener("click", () => (state.trails = [[], []]));
+document.querySelectorAll("[data-clear]").forEach((b) => b.addEventListener("click", () => (state.trails = [[], []])));
 $("#relearnBtn").addEventListener("click", resetBackground);
 addEventListener("keydown", (e) => {
   if (e.code === "Space" && state.mode === "translate" && !$("#signBtn").disabled && e.target.tagName !== "BUTTON") {
@@ -50,6 +51,7 @@ function setBg(method) {
   document.querySelectorAll(".switch button").forEach((b) => b.setAttribute("aria-checked", b.dataset.bg === method));
   document.querySelectorAll("[data-bg-hint]").forEach((el) => (el.hidden = el.dataset.bgHint !== method));
   $("#relearnBtn").hidden = method !== "2015";
+  state.trails = [[], []];
   if (method === "2015") resetBackground();
 }
 const overlay = (html) => ($("#overlay").innerHTML = html);
@@ -113,8 +115,15 @@ function frame() {
 
   vctx.save();
   vctx.setTransform(-1, 0, 0, 1, PROC_W, 0);   // mirror the display only
-  if (state.mode === "background") drawBackground(ts); else vctx.drawImage(proc, 0, 0);
-  if (state.mode !== "background") {
+  if (state.mode === "background") {
+    // The path and the hands drawn over the cut-out, as the 2015 system drew them over its foreground image.
+    if (drawBackground(ts)) {
+      const colours = state.bgMethod === "2015" ? HAND_COLOURS_2015 : HAND_COLOURS;
+      drawTrails(colours, state.bgMethod === "2015" ? 4 : 6);
+      drawSkeleton(hands, null, colours);
+    }
+  } else {
+    vctx.drawImage(proc, 0, 0);
     drawTrails();
     drawSkeleton(hands, pose);
   }
@@ -139,10 +148,10 @@ function updateTrails(hands) {
   for (const s of [0, 1]) if (!seen[s] && state.trails[s].length) state.trails[s].push(null);   // gap, like (-1,-1)
 }
 
-function drawTrails() {
-  vctx.lineWidth = 6; vctx.lineJoin = vctx.lineCap = "round";
+function drawTrails(colours = HAND_COLOURS, width = 6) {
+  vctx.lineWidth = width; vctx.lineJoin = vctx.lineCap = "round";
   state.trails.forEach((trail, slot) => {
-    vctx.strokeStyle = HAND_COLOURS[slot];
+    vctx.strokeStyle = colours[slot];
     vctx.beginPath(); let pen = false;
     for (const p of trail) {
       if (!p) { pen = false; continue; }
@@ -152,15 +161,15 @@ function drawTrails() {
   });
 }
 
-function drawSkeleton(hands, pose) {
-  if (pose.landmarks && pose.landmarks[0]) {
+function drawSkeleton(hands, pose, colours = HAND_COLOURS) {
+  if (pose && pose.landmarks && pose.landmarks[0]) {
     const lm = POSE_IDX.map((i) => pose.landmarks[0][i]);
     vctx.strokeStyle = "#ffffffb0"; vctx.lineWidth = 3;
     for (const [a, b] of POSE_EDGES) line(lm[a].x * PROC_W, lm[a].y * PROC_H, lm[b].x * PROC_W, lm[b].y * PROC_H);
   }
   hands.landmarks.forEach((lms, n) => {
     const slot = hands.handedness[n][0].categoryName === "Left" ? 0 : 1;
-    vctx.strokeStyle = HAND_COLOURS[slot]; vctx.lineWidth = 3;
+    vctx.strokeStyle = colours[slot]; vctx.lineWidth = 3;
     for (const [a, b] of HAND_EDGES) line(lms[a].x * PROC_W, lms[a].y * PROC_H, lms[b].x * PROC_W, lms[b].y * PROC_H);
     vctx.fillStyle = "#fff";
     for (const p of lms) { vctx.beginPath(); vctx.arc(p.x * PROC_W, p.y * PROC_H, 4, 0, 7); vctx.fill(); }
@@ -176,6 +185,7 @@ function drawWord(word) {
 }
 
 // ---------- background removal ----------
+// Draws the cut-out; returns false while the 2015 model is still learning (no path drawn then).
 function drawBackground(ts) {
   if (state.bgMethod === "2026") {
     small.getContext("2d").drawImage(proc, 0, 0, small.width, small.height);
@@ -185,9 +195,9 @@ function drawBackground(ts) {
       for (let i = 0; i < mask.length; i++) d[4 * i + 3] = Math.min(255, Math.max(0, (mask[i] - 0.35) * 600));
       sctx.putImageData(img, 0, 0);
     });
-    vctx.fillStyle = "#1d3b38"; vctx.fillRect(0, 0, PROC_W, PROC_H);
+    vctx.fillStyle = "#000"; vctx.fillRect(0, 0, PROC_W, PROC_H);   // black, as the 2015 foreground image
     vctx.drawImage(small, 0, 0, PROC_W, PROC_H);
-    return;
+    return true;
   }
   // 2015: per-pixel background model learned over the first 50 frames, then frozen (MOG2 with learningRate 0).
   const bctx = bgc.getContext("2d");
@@ -197,12 +207,12 @@ function drawBackground(ts) {
     if (!bg.sum) bg.sum = new Float32Array(BG_W * BG_H * 3);
     for (let i = 0, j = 0; i < d.length; i += 4, j += 3) { bg.sum[j] += d[i]; bg.sum[j + 1] += d[i + 1]; bg.sum[j + 2] += d[i + 2]; }
     bg.n++;
-    if (bg.n === BG_LEARN_FRAMES) bg.model = bg.sum.map((v) => v / BG_LEARN_FRAMES);
+    if (bg.n === BG_LEARN_FRAMES) { bg.model = bg.sum.map((v) => v / BG_LEARN_FRAMES); state.trails = [[], []]; }
     vctx.drawImage(proc, 0, 0);
     vctx.restore(); vctx.save();
     overlay(`<span class="small">Learning the background: ${bg.n}/${BG_LEARN_FRAMES}<br>step out of the frame</span>`);
     vctx.setTransform(-1, 0, 0, 1, PROC_W, 0);
-    return;
+    return false;
   }
   overlay("");
   for (let i = 0, j = 0; i < d.length; i += 4, j += 3) {
@@ -213,8 +223,9 @@ function drawBackground(ts) {
   vctx.imageSmoothingEnabled = false;
   vctx.drawImage(bgc, 0, 0, PROC_W, PROC_H);
   vctx.imageSmoothingEnabled = true;
+  return true;
 }
-function resetBackground() { state.bg = { n: 0, sum: null, model: null }; }
+function resetBackground() { state.bg = { n: 0, sum: null, model: null }; state.trails = [[], []]; }
 
 // ---------- translation ----------
 async function startSign() {

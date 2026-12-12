@@ -132,7 +132,7 @@ questions on different data.
 modes:
 
 - **full translation**: the word plus the hand paths, as the 2015 prototype drew them;
-- **background removal**: the 2026 segmenter side by side with the 2015 background subtraction;
+- **background removal**: the 2026 segmenter side by side with the 2015 background subtraction, with the hands and their paths drawn over the cut-out;
 - **hand tracking**.
 
 Its features and GRU are checked against the Python ones, with the same predictions on test clips. Run it with

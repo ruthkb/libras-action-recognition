@@ -6,7 +6,9 @@ modes:
 - **Full translation**: press *Sign* (or Space), sign one word within 4 s, and read the word plus the top 3.
   The word is written over the video and the hand paths are drawn, as in the 2015 prototype.
 - **Background removal**: the 2026 person segmenter against the 2015 background subtraction (learn 50 frames, then
-  freeze). The 2015 mode makes it obvious why the old method needed an empty room.
+  freeze), with the hands and their paths drawn over the cut-out. In the 2015 mode they are drawn in the 2015 style
+  (amber), but the points come from today's hand detector, since the 2015 tracker does not run in a browser. The 2015 mode
+  makes it obvious why the old method needed an empty room.
 - **Hand tracking**: 21 landmarks per hand plus the trajectory of each hand (last 200 points).
 
 Nothing is uploaded: the camera frames, the landmarks and the classifier all stay on the device. The only
