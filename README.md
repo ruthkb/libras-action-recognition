@@ -173,8 +173,33 @@ python -m continuous.synthetic                                # the smoke test a
 ```
 
 Put `Landmarks.zip` (or its extracted folder) in `data/uece/`. The training pauses on its own while the CPU is above
-90 °C or the GPU above 83 °C (`--max-cpu-temp`, `--max-gpu-temp`), and uses 4 CPU threads (`--threads`). Results:
-*pending; the first run is on an RTX 3050 Ti laptop GPU.*
+90 °C or the GPU above 83 °C (`--max-cpu-temp`, `--max-gpu-temp`), and uses 4 CPU threads (`--threads`).
+
+**Results** (first run, 18 Dec 2026; RTX 3050 Ti laptop GPU, 100 epochs max, best dev checkpoint, test set):
+
+| Split | WER greedy | WER beam | Sentence error | Phrase-list acc. | Single signs correct |
+|---|---|---|---|---|---|
+| `official` | 13.6 % | 13.3 % | 30.9 % | 83.0 % | 77.0 % |
+| `signer-1` … `signer-5`, mean ± std | 16.2 ± 2.8 % | 16.1 % | 33.6 % | 80.7 % | 69.5 % |
+| `unseen` | 55.1 % | 54.7 % | 94.6 % | 21.7 % | n/a |
+
+Per signer, greedy WER is 13.6, 14.4, 14.2, 20.9 and 18.0 %, each from only three training signers.
+
+- **New signers cost little.** The model loses about 2.6 WER points on a signer it has never seen. Pose and hand
+  landmarks, normalised by shoulder width, carry over well between these five people.
+- **New sentences are the real limit.** On sentences that are absent from training, though made of known words,
+  WER rises to 55 % and only 5 % of the sentences come out right. Dev WER is at its best around epoch 15-35 and gets
+  worse as the training loss keeps falling. With 132 sentences, each repeated about 30 times, the model learns each
+  sentence as a whole, not its words. Data with more varied word orders, or a gloss-level language model, would be
+  the next step.
+- **Phrase-list decoding helps when the phrases are known.** Choosing among the 176 labels raises official sentence
+  accuracy from 69 % (greedy) to 83 %. Beam search without a language model adds almost nothing over greedy.
+- **The errors are plausible.** Most of them are a missing or extra function word ("eu quero registrar de energia")
+  or a confusion between similar short signs, such as *anterior* and *religar*.
+
+Cost: about 1.64 M parameters and a peak of 240 MB of VRAM. The run took 3 h 10 min, but the heat guard paused it
+322 times, for 2 h 3 min in total; the CPU reached 100 °C with the limit at 95 °C, and the GPU only 75 °C. The CPU
+is the bottleneck here: augmentation and batching run there.
 
 ## Live demo in the browser
 
