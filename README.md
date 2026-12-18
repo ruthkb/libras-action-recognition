@@ -194,8 +194,12 @@ Per signer, greedy WER is 13.6, 14.4, 14.2, 20.9 and 18.0 %, each from only thre
   the next step.
 - **Phrase-list decoding helps when the phrases are known.** Choosing among the 176 labels raises official sentence
   accuracy from 69 % (greedy) to 83 %. Beam search without a language model adds almost nothing over greedy.
-- **The errors are plausible.** Most of them are a missing or extra function word ("eu quero registrar de energia")
-  or a confusion between similar short signs, such as *anterior* and *religar*.
+- **What the errors look like.** The JSON keeps 15 evenly spaced test decodes per split (105 in all; 45 are wrong).
+  On the splits with known sentences, most errors are a dropped word ("eu quero registrar de energia") or a
+  confusion between short signs; *anterior*, *religar* and *página anterior* are mixed up for four of the five
+  signers. Only 4 of the 45 differ in function words alone. On `unseen`, the model often writes a training sentence
+  close to the right one: "eu quero pagar com o cartão de crédito" comes out as "oi eu quero alterar a forma
+  pagamento para cartão de crédito".
 
 Cost: about 1.64 M parameters and a peak of 240 MB of VRAM. The run took 3 h 10 min, but the heat guard paused it
 322 times, for 2 h 3 min in total; the CPU reached 100 °C with the limit at 95 °C, and the GPU only 75 °C. The CPU
