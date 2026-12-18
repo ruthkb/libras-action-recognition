@@ -7,7 +7,9 @@ Recognising dynamic signs of **Libras** (Língua Brasileira de Sinais, Brazilian
 - **`original_cpp/`**: the surviving 2015 C++ code (detection and `motld` tracking), rebuilt in Docker to run on
   video files;
 - **`modern/`**: the same task, the same videos and the same folds, solved the 2026 way, with MediaPipe hand and
-  pose landmarks and a small GRU.
+  pose landmarks and a small GRU;
+- **`continuous/`**: the next step, whole **sentences** with no marked word boundaries, on LIBRAS-EQT-UECE (a CTC
+  model over landmarks; experimental, see [Sentences](#sentences-continuous-recognition-experimental)).
 
 ## The story
 
@@ -126,6 +128,54 @@ questions on different data.
 
 [`modern/FOUNDATION_MODELS.md`](modern/FOUNDATION_MODELS.md) covers what video foundation models and VLMs would change.
 
+## Sentences: continuous recognition (experimental)
+
+Everything above recognises one sign at a time, and someone has to mark where it starts and ends. `continuous/` takes
+the next step: a person signs a whole sentence and the model writes it out word by word, with no boundaries given.
+
+**Data.** [LIBRAS-EQT-UECE](https://zenodo.org/records/21398895) (Moraes et al., UECE, 2026; **CC BY-NC 4.0**,
+research only). It has 5,335 recordings by 5 signers of 176 labels from a utility-company customer-service domain
+("A luz caiu em alguns cômodos", "Quero receber minha fatura pelo e-mail"): 132 sentences of 2-11 words and 44
+single signs. Only `Landmarks.zip` (774 MB, MediaPipe face, pose and hand points per frame) is used. The train/dev/test
+lists sit inside a separate 35 GB archive. `continuous/uece.py` reads just those three files (61 KB) with HTTP range
+requests and checks their SHA-256. They are pickled, so they are loaded with an allow-listed unpickler that cannot
+run code from the file. `continuous/uece.py` also documents the file layout, which the dataset README does not.
+
+> **Caveat on the targets.** The release has no Libras glosses: `label_gloss` is empty. The targets are the
+> Portuguese words of each sentence (`label_char`). Libras does not sign every Portuguese word (articles, some
+> prepositions), so the model learns sentence-level Portuguese from Libras, a step towards translation, not a gloss
+> transcription. The word error rate (WER) counts those unsigned words too.
+
+**Model.** Per frame: the `modern/` features (pose, both hands, presence flags, normalised by
+`modern.landmarks.normalise`) plus 56 face points, and their frame-to-frame differences (508 numbers). Then a
+linear layer, two residual temporal convolutions with one stride-2 pooling, a 2-layer bidirectional GRU and a
+per-frame softmax over 166 words + blank, trained with **CTC**. That is about 1.6 M parameters. Training runs on
+the GPU when there is one, with mixed precision. Batches of 32 should stay well under 1 GB of VRAM; the run logs
+the real peak as `peak_vram_mb`. Augmentation: speed
+0.8-1.25x, small rotation, scale and shift, jitter.
+
+**Decoding and metrics.** Greedy (best path) and prefix beam search (width 10, no language model) give the WER.
+*Phrase-list* decoding picks the most likely of the 176 known labels by CTC likelihood, as an application that knows
+its phrases would; it reports sentence accuracy.
+
+**Splits**, all in `results/continuous_uece.json`:
+
+| Split | Train / test | What it measures |
+|---|---|---|
+| `official` | the dataset's own lists | random over recordings: every signer and every sentence is seen in training |
+| `unseen` | ~13 % of the multi-word sentences held out for test (~7 % for dev); all their words occur in training | new sentences from known signs |
+| `signer-1` … `signer-5` | one signer held out for test, the next for dev | unseen signers (mean and std reported) |
+
+```bash
+bash scripts/run_continuous.sh        # smoke test on synthetic data, then all splits (Linux/macOS)
+python -m continuous.train --splits official --epochs 60      # or one split, any OS
+python -m continuous.synthetic                                # the smoke test alone (CPU, ~1 min)
+```
+
+Put `Landmarks.zip` (or its extracted folder) in `data/uece/`. The training pauses on its own while the CPU is above
+90 °C or the GPU above 83 °C (`--max-cpu-temp`, `--max-gpu-temp`), and uses 4 CPU threads (`--threads`). Results:
+*pending; the first run is on an RTX 3050 Ti laptop GPU.*
+
 ## Live demo in the browser
 
 [`web/`](web/README.md) runs the modern pipeline on your webcam, on the device: nothing is uploaded. It has three
@@ -140,7 +190,8 @@ Its features and GRU are checked against the Python ones, with the same predicti
 
 ## How to run
 
-Python 3.11–3.13, CPU only. A GPU is not needed.
+Python 3.11–3.13, CPU only. A GPU is not needed (except to make `continuous/` fast; see
+[Sentences](#sentences-continuous-recognition-experimental)).
 
 ```powershell
 python -m venv .venv
@@ -189,8 +240,14 @@ modern/train_eval.py       bidirectional GRU over 32 resampled frames, same fold
 modern/FOUNDATION_MODELS.md  what video foundation models and VLMs would change
 common/dataset.py          video index, sign/signer choice, the two fold protocols
 translate.py               video or webcam in, annotated video out
+continuous/uece.py         LIBRAS-EQT-UECE: annotation fetch + safe load, landmark index (folder or zip), features, splits
+continuous/model.py        temporal conv + BiGRU, CTC output
+continuous/ctc.py          greedy, prefix beam and phrase-list decoding; WER
+continuous/train.py        training (GPU + mixed precision, heat guard) and evaluation per split
+continuous/synthetic.py    smoke test on a synthetic dataset in the UECE layout
 web/                       live browser demo (MediaPipe JS + the GRU in plain JavaScript), static files
-scripts/                   dataset fetch, webcam recorder, latency benchmark, comparison table,
+scripts/                   run_continuous.sh (one command for continuous/), dataset fetch, webcam recorder,
+                           latency benchmark, comparison table,
                            eval_2015_trajectories.py (classifier on the real 2015 images), run_motld.py (C++ on MINDS)
                            export_web.py (weights for web/), export_check_frames.py (frames for web/check.html)
 results/                   JSON per pipeline and COMPARISON.md (committed; small)
@@ -203,6 +260,10 @@ results/                   JSON per pipeline and COMPARISON.md (committed; small
 - TLD: Z. Kalal, K. Mikolajczyk, J. Matas, *Tracking-Learning-Detection*, IEEE TPAMI (2012). The 2015 code used the
   `motld` library (C. Lutz, T. Engesser, GPLv3) and OpenTLD's trajectory drawing. motld is not included here.
 - HOG: N. Dalal, B. Triggs (CVPR 2005). SVM: C. Cortes, V. Vapnik (1995).
+- LIBRAS-EQT-UECE: J. Moraes, E. Moreira, I. Uchoa, A. Nascimento, I. Ferreira, C. Dias et al. (UECE),
+  *LIBRAS-EQT-UECE: A Dataset for Isolated and Continuous Brazilian Sign Language Recognition and Translation*,
+  Zenodo, doi:10.5281/zenodo.21398895 (2026). CC BY-NC 4.0.
+- CTC: A. Graves, S. Fernández, F. Gomez, J. Schmidhuber (ICML 2006).
 - MediaPipe (Google, Apache-2.0).
 - 2015 advisor: Prof. William Robson Schwartz (DCC/UFMG).
 
