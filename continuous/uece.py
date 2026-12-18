@@ -128,7 +128,10 @@ def load_annotations(root: Path = UECE) -> list[Entry]:
     ann = root / "annotations"
     out = []
     for part in PARTS:
-        d = safe_load_pickled_npy(ann / f"{part}.npy")
+        f = ann / f"{part}.npy"
+        if not f.exists():                                  # as named when extracted from the zip by hand
+            f = next(iter(sorted(ann.glob(f"*annotations__{part}.npy"))), f)
+        d = safe_load_pickled_npy(f)
         for k, v in d.items():
             if k == "prefix" or not isinstance(v, dict):
                 continue
@@ -313,6 +316,7 @@ def split(corpus: Corpus, name: str, seed: int = 0) -> dict[str, list[int]]:
     signer-<k>    signer k is the test set and the next signer the dev set; trained on the other three
     unseen        about 20 % of the multi-word sentences are never seen in training (test) or only in dev; every
                   word of a held-out sentence still occurs in training, so it can be recognised as a new word order
+    unseen-<k>    the same with another random choice of held-out sentences (seed k; ``unseen`` is ``unseen-<seed>``)
     """
     E = corpus.entries
     if name == "official":
@@ -323,7 +327,9 @@ def split(corpus: Corpus, name: str, seed: int = 0) -> dict[str, list[int]]:
         return {"train": [i for i, e in enumerate(E) if e.signer not in (test, dev)],
                 "dev": [i for i, e in enumerate(E) if e.signer == dev],
                 "test": [i for i, e in enumerate(E) if e.signer == test]}
-    if name == "unseen":
+    if name == "unseen" or name.startswith("unseen-"):
+        if name.startswith("unseen-"):
+            seed = int(name.split("-")[1])
         sents = sorted({e.words for e in E})
         multi = [s for s in sents if len(s) > 1]
         random.Random(seed).shuffle(multi)

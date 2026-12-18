@@ -201,9 +201,39 @@ Per signer, greedy WER is 13.6, 14.4, 14.2, 20.9 and 18.0 %, each from only thre
   close to the right one: "eu quero pagar com o cartão de crédito" comes out as "oi eu quero alterar a forma
   pagamento para cartão de crédito".
 
-Cost: about 1.64 M parameters and a peak of 240 MB of VRAM. The run took 3 h 10 min, but the heat guard paused it
-322 times, for 2 h 3 min in total; the CPU reached 100 °C with the limit at 95 °C, and the GPU only 75 °C. The CPU
-is the bottleneck here: augmentation and batching run there.
+Cost: about 1.64 M parameters and a peak of 240 MB of VRAM. The run took 2 h 56 min, and the heat guard paused it
+322 times, for 2 h 3 min in total (70 % of the run). A first attempt with the default 90 °C CPU limit paused every
+20-40 s and was restarted with 95 °C; the CPU still reached 100 °C, the GPU only 75 °C. The CPU is the bottleneck
+here: augmentation and batching run there.
+
+**Round 2 (code ready, results pending).** The first round suggests the model memorises whole sentences, and that
+part of the target is Portuguese grammar rather than signs. The second round tests both, in two stages:
+
+1. **Stage 1, signs.** Optional **pseudo-gloss** targets (`--target gloss`): `continuous/gloss.py` drops the words
+   Libras does not sign (articles, most prepositions, the copula) and reduces inflections to one lemma, so
+   "eu quero pagar com o pix" becomes `EU QUERER PAGAR PIX` (166 words become 112 tokens). The table is a draft for
+   signers to correct, and the order stays Portuguese. Against memorisation: **concatenation** of recordings into
+   sequences that never occur (`--concat-prob`), **time masking** (`--time-mask`), and a **local context**
+   (`--context conv`, about 60 frames, instead of the bidirectional GRU). Three `unseen` folds (`unseen3`) give a
+   mean instead of one number. Augmentation now runs on the GPU, and PyTorch uses 2 CPU threads, to cut the heat.
+2. **Stage 2, meaning or sentence** (`continuous/stage2.py`). Either the nearest known label and its **intent**
+   (18 meanings such as *religar a energia* or *mudar o vencimento*): free and offline, but closed. Or a **language
+   model** writes the sentence from the glosses, through any OpenAI-compatible API, including a free local model
+   (Ollama). `--oracle` measures stage 2 alone, from perfect glosses.
+
+Already measured, with no GPU: with perfect glosses and the sentence itself removed from the menu (a sentence the
+application does not know), the nearest other label has the right intent for 72 % of the 131 multi-word labels.
+It also shows what is lost: *cartão de débito* comes back as *cartão de crédito*.
+
+`continuous/diagnose.py` re-evaluates saved models and keeps every prediction. It reports error types, confusions,
+WER per signer and sentence, and how often a wrong output is exactly another known sentence (memorisation). It
+also reports how often each signer's hands go undetected.
+
+```bash
+bash scripts/run_continuous_round2.sh     # smoke test, first-round diagnostics, stage 2 oracle, 4 experiments
+python -m continuous.stage2 --oracle --backend llm --model <name>                         # OPENAI_API_KEY set
+python -m continuous.stage2 --oracle --backend llm --base-url http://localhost:11434/v1 --model <local model>
+```
 
 ## Live demo in the browser
 
@@ -270,12 +300,15 @@ modern/FOUNDATION_MODELS.md  what video foundation models and VLMs would change
 common/dataset.py          video index, sign/signer choice, the two fold protocols
 translate.py               video or webcam in, annotated video out
 continuous/uece.py         LIBRAS-EQT-UECE: annotation fetch + safe load, landmark index (folder or zip), features, splits
-continuous/model.py        temporal conv + BiGRU, CTC output
+continuous/model.py        temporal conv + context layer (BiGRU, GRU or convolutions), CTC output
 continuous/ctc.py          greedy, prefix beam and phrase-list decoding; WER
-continuous/train.py        training (GPU + mixed precision, heat guard) and evaluation per split
+continuous/train.py        training (GPU augmentation, concatenation, time masking, mixed precision, heat guard), evaluation
+continuous/gloss.py        draft pseudo-glosses and intents for the UECE labels; order-free nearest-label matching
+continuous/diagnose.py     error analysis: types, confusions, copies of training sentences, per signer and sentence
+continuous/stage2.py       glosses -> meaning (nearest label) or Portuguese sentence (any OpenAI-compatible LLM)
 continuous/synthetic.py    smoke test on a synthetic dataset in the UECE layout
 web/                       live browser demo (MediaPipe JS + the GRU in plain JavaScript), static files
-scripts/                   run_continuous.sh (one command for continuous/), dataset fetch, webcam recorder,
+scripts/                   run_continuous.sh and run_continuous_round2.sh (continuous/), dataset fetch, webcam recorder,
                            latency benchmark, comparison table,
                            eval_2015_trajectories.py (classifier on the real 2015 images), run_motld.py (C++ on MINDS)
                            export_web.py (weights for web/), export_check_frames.py (frames for web/check.html)

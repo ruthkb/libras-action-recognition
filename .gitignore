@@ -10,3 +10,5 @@ __pycache__/
 *.pt
 *.task
 results/_*.log
+results/**/*.predictions.jsonl
+results/**/*.stage2.jsonl

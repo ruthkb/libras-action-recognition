@@ -11,6 +11,7 @@ No real data is used or needed.
 from __future__ import annotations
 
 import argparse
+import json
 import shutil
 import sys
 import tempfile
@@ -142,6 +143,28 @@ def main(argv=None) -> int:
         assert off["test"]["wer_greedy"] < 0.5, f"official WER {off['test']['wer_greedy']:.1%} on easy synthetic data"
         assert "wer_beam" in off["test"] and "phrase_list_acc" in off["test"]
 
+        # Second round: pseudo-gloss targets, local (conv) context, concatenation, time masking, an unseen fold,
+        # tagged output; then diagnostics from the saved checkpoints and stage 2 on perfect glosses.
+        r2 = train_main(["--root", str(tmp), "--splits", "official,unseen-1", "--tag", "synthgloss",
+                         "--target", "gloss", "--context", "conv", "--concat-prob", "0.5", "--time-mask", "0.5",
+                         "--epochs", str(args.epochs), "--eval-every", "5", "--patience", "100", "--dim", "64",
+                         "--layers", "1", "--batch-size", "16", "--beam", "5", "--no-fetch", "--threads", "2",
+                         "--device", args.device, "--out", str(tmp / "r2" / "synthgloss.json")])
+        g = r2["splits"]["official"]["test"]
+        assert g["wer_greedy"] < 0.5, f"gloss/conv official WER {g['wer_greedy']:.1%}"
+        assert (tmp / "r2" / "synthgloss" / "unseen-1.predictions.jsonl").exists()
+        assert (tmp / "runs" / "synthgloss" / "official.pt").exists()
+        from continuous import diagnose, stage2
+        diagnose.main(["--from-checkpoints", str(tmp / "runs" / "synthgloss"), "--tag", "rediag",
+                       "--root", str(tmp), "--out-dir", str(tmp / "r2"), "--device", args.device, "--hands"])
+        diag = json.loads((tmp / "r2" / "rediag_diagnostics.json").read_text(encoding="utf-8"))
+        assert abs(diag["splits"]["official"]["wer"] - g["wer_greedy"]) < 1e-6, "re-evaluation differs"
+        stage2.main(["--oracle", "--backend", "intent", "--root", str(tmp), "--out-dir", str(tmp / "r2")])
+        stage2.main([str(tmp / "r2" / "synthgloss" / "official.predictions.jsonl"), "--backend", "intent",
+                     "--root", str(tmp), "--out-dir", str(tmp / "r2")])
+        s2 = json.loads((tmp / "r2" / "official_intent.json").read_text(encoding="utf-8"))["metrics"]
+        assert s2["intent_accuracy"] > 0.5, s2
+
         # The same data read straight from a zip, with no feature cache.
         zpath = tmp / "Landmarks.zip"
         with zipfile.ZipFile(zpath, "w") as z:
@@ -151,7 +174,8 @@ def main(argv=None) -> int:
         c2 = build_corpus(tmp, cache=False, fetch=False)
         assert len(c2.entries) == n_ann, (len(c2.entries), n_ann)
         print(f"\nSMOKE TEST PASSED: official test WER {off['test']['wer_greedy']:.1%} "
-              f"(beam {off['test']['wer_beam']:.1%}), zip loader ok, {n_ann} synthetic recordings")
+              f"(beam {off['test']['wer_beam']:.1%}); gloss + conv + concat + mask WER {g['wer_greedy']:.1%}; "
+              f"diagnostics and stage 2 ok; zip loader ok, {n_ann} synthetic recordings")
         return 0
     finally:
         if args.keep:
