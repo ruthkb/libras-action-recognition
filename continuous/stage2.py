@@ -1,13 +1,16 @@
 """Stage 2: from recognised (pseudo-)glosses to a meaning or a Portuguese sentence.
 
 Stage 1 (continuous.train --target gloss) writes signs, not Portuguese: "EU QUERER PAGAR PIX". Stage 2 turns that
-into something a person reads. Two backends:
+into something a person reads. Four backends:
 
 * ``intent``: the nearest known label (most shared signs, order ignored; then edit distance) and its meaning (continuous/gloss.py). Free,
   offline, closed-domain: the output can only be one of the known sentences or meanings.
 * ``llm``: a language model writes the sentence, from a short instruction and a few example pairs. Any
   OpenAI-compatible chat API works: a paid one (set OPENAI_API_KEY) or a free local model, for instance Ollama
   (``--base-url http://localhost:11434/v1 --model <name>``, no key).
+* ``compose``: writes the sentence from word counts over the UFPB text corpora (continuous/ufpb.py). Free, offline
+  and open-vocabulary, but plainer Portuguese than a language model. Needs data/ufpb_gloss/pairs.jsonl.
+* ``literal``: the glosses in lower case, i.e. no stage 2. The baseline the others have to beat.
 
 Inputs:
 
@@ -157,7 +160,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("predictions", nargs="?", type=Path, help="a *.predictions.jsonl from stage 1")
     ap.add_argument("--oracle", action="store_true", help="perfect pseudo-glosses from the labels instead")
-    ap.add_argument("--backend", choices=["intent", "llm"], default="intent")
+    ap.add_argument("--backend", choices=["intent", "llm", "compose", "literal"], default="intent")
     ap.add_argument("--root", type=Path, default=UECE, help="dataset folder with annotations/")
     ap.add_argument("--leave-one-out", action="store_true",
                     help="intent: leave the item's own sentence out of the menu (with --oracle this is the default; "
@@ -200,6 +203,12 @@ def main(argv=None) -> int:
     t = time.time()
     if args.backend == "intent":
         outputs = intent_backend(items, menu, leave_one_out=args.leave_one_out or args.oracle)
+    elif args.backend == "literal":
+        outputs = [it["gloss"].lower() for it in items]
+    elif args.backend == "compose":
+        from continuous import ufpb
+        comp, _ = ufpb.build(exclude=set(all_labels))              # no dataset sentence among the training pairs
+        outputs = [" ".join(comp.compose(it["gloss"].split())) for it in items]
     else:
         outputs = llm_backend(items, examples, args)
     metrics = score(items, outputs)

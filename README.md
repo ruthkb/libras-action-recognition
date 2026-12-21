@@ -219,11 +219,26 @@ part of the target is Portuguese grammar rather than signs. The second round tes
 2. **Stage 2, meaning or sentence** (`continuous/stage2.py`). Either the nearest known label and its **intent**
    (18 meanings such as *religar a energia* or *mudar o vencimento*): free and offline, but closed. Or a **language
    model** writes the sentence from the glosses, through any OpenAI-compatible API, including a free local model
-   (Ollama). `--oracle` measures stage 2 alone, from perfect glosses.
+   (Ollama). Or **`compose`** (`continuous/ufpb.py`) writes it with no neural network, from word counts over 98,878
+   gloss-Portuguese pairs of the UFPB text corpora: free, offline and open-vocabulary, but rougher Portuguese.
+   `--oracle` measures stage 2 alone, from perfect glosses.
 
 Already measured, with no GPU: with perfect glosses and the sentence itself removed from the menu (a sentence the
 application does not know), the nearest other label has the right intent for 72 % of the 131 multi-word labels.
 It also shows what is lost: *cartão de débito* comes back as *cartão de crédito*.
+
+Stage 2 from perfect glosses, on the 131 multi-word labels (`results/continuous/stage2/`):
+
+| Backend | WER | Content-word WER | Intent |
+|---|---|---|---|
+| `literal`: the glosses in lower case, no stage 2 | 48.1 % | 32.7 % | 67.9 % |
+| `intent`: nearest other label (its own sentence removed) | 51.0 % | 44.6 % | 71.8 % |
+| `compose`: UFPB word counts | **40.8 %** | **23.5 %** | **74.0 %** |
+
+`compose` keeps specifics such as *débito*, and all 11 negations survive. Its Portuguese is still rough: *meu fatura*,
+or `VER OUTRO SERVIÇO` as *vi outros serviços*. The UECE labels were removed from its training pairs and its one
+setting was tuned on UFPB sentences only. These are pseudo-glosses made from the reference sentences and kept in
+Portuguese order, so real recognised signs will score worse. The LLM backend has not been measured yet.
 
 `continuous/diagnose.py` re-evaluates saved models and keeps every prediction. It reports error types, confusions,
 WER per signer and sentence, and how often a wrong output is exactly another known sentence (memorisation). It
@@ -233,6 +248,11 @@ also reports how often each signer's hands go undetected.
 bash scripts/run_continuous_round2.sh     # smoke test, first-round diagnostics, stage 2 oracle, 4 experiments
 python -m continuous.stage2 --oracle --backend llm --model <name>                         # OPENAI_API_KEY set
 python -m continuous.stage2 --oracle --backend llm --base-url http://localhost:11434/v1 --model <local model>
+
+# compose: download both CSVs by hand (doi:10.17632/ryj88ckjww.2, doi:10.17632/v7gyc4fvrc.1) into data/ufpb_gloss/ as
+# pt_br2libras_gloss.csv and libras_bilingual_dataset.csv (dataset.csv in the second download)
+python -m continuous.ufpb prepare
+python -m continuous.stage2 --oracle --backend compose
 ```
 
 ## Live demo in the browser
@@ -305,7 +325,8 @@ continuous/ctc.py          greedy, prefix beam and phrase-list decoding; WER
 continuous/train.py        training (GPU augmentation, concatenation, time masking, mixed precision, heat guard), evaluation
 continuous/gloss.py        draft pseudo-glosses and intents for the UECE labels; order-free nearest-label matching
 continuous/diagnose.py     error analysis: types, confusions, copies of training sentences, per signer and sentence
-continuous/stage2.py       glosses -> meaning (nearest label) or Portuguese sentence (any OpenAI-compatible LLM)
+continuous/stage2.py       glosses -> meaning (nearest label) or Portuguese sentence (any OpenAI-compatible LLM, or compose)
+continuous/ufpb.py         UFPB gloss-Portuguese text pairs: cleaning, gloss table check, the free `compose` backend
 continuous/synthetic.py    smoke test on a synthetic dataset in the UECE layout
 web/                       live browser demo (MediaPipe JS + the GRU in plain JavaScript), static files
 scripts/                   run_continuous.sh and run_continuous_round2.sh (continuous/), dataset fetch, webcam recorder,
@@ -325,6 +346,11 @@ results/                   JSON per pipeline and COMPARISON.md (committed; small
 - LIBRAS-EQT-UECE: J. Moraes, E. Moreira, I. Uchoa, A. Nascimento, I. Ferreira, C. Dias et al. (UECE),
   *LIBRAS-EQT-UECE: A Dataset for Isolated and Continuous Brazilian Sign Language Recognition and Translation*,
   Zenodo, doi:10.5281/zenodo.21398895 (2026). CC BY-NC 4.0.
+- UFPB gloss-Portuguese text (CC BY-SA 4.0; not included here, normalised locally by `continuous/ufpb.py`):
+  M. Lima, D. França, D. Silva, D. Albuquerque, D. Lacerda, R. Costa, G. Souza Filho, T. Araújo, *pt-br2libras-gloss*,
+  Mendeley Data v2, doi:10.17632/ryj88ckjww.2 (2025); D. Silva, M. Lima, S. Moreira, V. Campos, R. Costa,
+  D. Albuquerque, D. França, D. Lacerda, R. Costa, T. Araújo, *libras_bilingual_dataset*, Mendeley Data v1,
+  doi:10.17632/v7gyc4fvrc.1 (2025).
 - CTC: A. Graves, S. Fernández, F. Gomez, J. Schmidhuber (ICML 2006).
 - MediaPipe (Google, Apache-2.0).
 - 2015 advisor: Prof. William Robson Schwartz (DCC/UFMG).

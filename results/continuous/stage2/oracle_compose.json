@@ -1,0 +1,151 @@
+{
+ "input": "oracle",
+ "backend": "compose",
+ "model": null,
+ "base_url": null,
+ "language": "português do Brasil",
+ "leave_one_out": false,
+ "shots": [],
+ "metrics": {
+  "n": 175,
+  "exact_sentence": 0.2342857142857143,
+  "wer": 0.40638606676342526,
+  "wer_content_words": 0.23616236162361623,
+  "intent_accuracy": 0.7257142857142858,
+  "seconds": 44.8,
+  "multiword": {
+   "n": 131,
+   "exact_sentence": 0.10687022900763359,
+   "wer": 0.4077519379844961,
+   "wer_content_words": 0.23493975903614459,
+   "intent_accuracy": 0.7404580152671756
+  }
+ },
+ "examples": [
+  {
+   "gloss": "ENERGIA CAIR CASA TODO",
+   "ref": "a energia caiu na casa toda",
+   "out": "energia caiu da casa de todos"
+  },
+  {
+   "gloss": "ALTERAR DIA FATURA",
+   "ref": "alterar o dia da fatura",
+   "out": "alterar o dia da fatura"
+  },
+  {
+   "gloss": "CADASTRAR EMAIL",
+   "ref": "cadastrar um e-mail",
+   "out": "cadastrar ou e-mail"
+  },
+  {
+   "gloss": "CÔMODO",
+   "ref": "cômodo",
+   "out": "o cômodo"
+  },
+  {
+   "gloss": "DIA 1",
+   "ref": "dia 01",
+   "out": "no dia 1"
+  },
+  {
+   "gloss": "ENERGIA INSTÁVEL",
+   "ref": "energia está instável",
+   "out": "energia instável"
+  },
+  {
+   "gloss": "ERRADO",
+   "ref": "está errado",
+   "out": "estou errado"
+  },
+  {
+   "gloss": "EU SEM LUZ",
+   "ref": "eu estou sem luz",
+   "out": "eu sem a luz"
+  },
+  {
+   "gloss": "EU QUERER CADASTRAR MEU WHATSAPP",
+   "ref": "eu quero cadastrar meu whatsapp",
+   "out": "eu quero estar cadastrado no meu whatsapp"
+  },
+  {
+   "gloss": "EU QUERER PAGAR CARTÃO DÉBITO",
+   "ref": "eu quero pagar com o cartão de débito",
+   "out": "eu quero pagar cartão de débitos"
+  },
+  {
+   "gloss": "EU QUERER SOLICITAR RELIGAR ENERGIA",
+   "ref": "eu quero solicitar a religação da energia",
+   "out": "eu quero solicitar religar energia"
+  },
+  {
+   "gloss": "INSTÁVEL",
+   "ref": "instável",
+   "out": "instável"
+  },
+  {
+   "gloss": "MAIS",
+   "ref": "mais",
+   "out": "mais"
+  },
+  {
+   "gloss": "MUDAR FORMA PAGAMENTO",
+   "ref": "mudar a forma de pagamento",
+   "out": "mudança de forma de pagamento"
+  },
+  {
+   "gloss": "NÃO QUERER",
+   "ref": "não quero",
+   "out": "não quero"
+  },
+  {
+   "gloss": "OI EU QUERER ALTERAR DATA VENCIMENTO MEU FATURA",
+   "ref": "oi eu quero alterar a data de vencimento da minha fatura",
+   "out": "oi eu quero alterar a data de vencimento do meu fatura"
+  },
+  {
+   "gloss": "OI EU QUERER RELIGAR MEU LUZ",
+   "ref": "oi eu quero religar minha luz",
+   "out": "oi eu quero religar meu luz"
+  },
+  {
+   "gloss": "POSTE",
+   "ref": "poste",
+   "out": "poste"
+  },
+  {
+   "gloss": "QUERER ALTERAR FORMA PAGAMENTO CARTÃO DÉBITO",
+   "ref": "quero alterar a forma de pagamento para cartão de débito",
+   "out": "quero alteração da forma de pagamento do cartão de débitos"
+  },
+  {
+   "gloss": "QUERER RECEBER MEU CONTA WHATSAPP",
+   "ref": "quero receber minha conta pelo whatsapp",
+   "out": "quero que recebeu a minha conta com whatsapp"
+  },
+  {
+   "gloss": "RAIO",
+   "ref": "raio",
+   "out": "obs"
+  },
+  {
+   "gloss": "RELIGAR COMUM",
+   "ref": "religação comum",
+   "out": "religar comum"
+  },
+  {
+   "gloss": "SIM CERTO",
+   "ref": "sim está certo",
+   "out": "sim certo"
+  },
+  {
+   "gloss": "TENTAR NOVAMENTE",
+   "ref": "tentar novamente",
+   "out": "tentar novamente"
+  },
+  {
+   "gloss": "VENCIMENTO",
+   "ref": "vencimento",
+   "out": "vencimento"
+  }
+ ]
+}

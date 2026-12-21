@@ -110,6 +110,14 @@ def _unit_checks():
     assert ctc.beam(lp, 5) == [1, 1, 2], ctc.beam(lp, 5)
     assert ascii_key("Não, eu") == ascii_key("NÃ£o eu") == ascii_key("N�o eu") == "noeu"
     assert clean_word("Oi,") == "oi" and clean_word("sobre…") == "sobre" and clean_word("e-mail.") == "e-mail"
+    from continuous import ufpb
+    assert ufpb.norm_gloss("EU NÃO_TER DOCUMENTO&PAPEL 1S_PEDIR_2S E-MAIL [PONTO]") == (
+        "EU", "NÃO", "TER", "DOCUMENTO", "PEDIR", "EMAIL")
+    toy = [(("EU", "QUERER", x.upper()), ("eu", "quero", "a", x)) for x in ("luz", "conta", "casa", "rua")] * 5
+    toy += [(("PAGAR", "CONTA"), ("pagar", "a", "conta")), (("VER", "LUZ"), ("ver", "a", "luz"))] * 5
+    c = ufpb.Composer(toy)
+    assert c.compose(("EU", "QUERER", "LUZ")) == ["eu", "quero", "a", "luz"], c.compose(("EU", "QUERER", "LUZ"))
+    assert c.compose(("PAGAR", "LUZ")) == ["pagar", "a", "luz"], c.compose(("PAGAR", "LUZ"))   # never seen
     print("unit checks ok")
 
 
