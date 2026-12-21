@@ -1,0 +1,29 @@
+{
+  "source": "MINDS-Libras landmarks (CC BY 4.0), 10 signs, 5 signers",
+  "sentences": 20,
+  "sequences": 60,
+  "seconds": 178.5,
+  "wrist_speed_isolated_real_median_p99": [
+    0.054662689566612244,
+    0.7856642007827759
+  ],
+  "wrist_speed_joins_median_p99": [
+    0.22179827094078064,
+    0.9468082785606384
+  ],
+  "wrist_speed_sentences_median_p99": [
+    0.09371586889028549,
+    0.8790914416313171
+  ],
+  "frames_per_sentence_median": 87.5,
+  "frames_isolated_sign_median": 71.0,
+  "wrist_distance_median": {
+    "same person, another take": 0.13985872268676758,
+    "same take, another avatar": 0.06733542680740356,
+    "another person": 0.3254508078098297
+  },
+  "sign_recogniser_accuracy": {
+    "real": 1.0,
+    "avatar": 1.0
+  }
+}

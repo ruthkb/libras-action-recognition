@@ -110,6 +110,20 @@ def _unit_checks():
     assert ctc.beam(lp, 5) == [1, 1, 2], ctc.beam(lp, 5)
     assert ascii_key("Não, eu") == ascii_key("NÃ£o eu") == ascii_key("N�o eu") == "noeu"
     assert clean_word("Oi,") == "oi" and clean_word("sobre…") == "sobre" and clean_word("e-mail.") == "e-mail"
+    from continuous import avatars as av
+    rng = np.random.default_rng(0)
+    y = 2.6 - 2.4 * np.sin(np.linspace(0, np.pi, 60)) ** 2                  # one hand goes up and comes down
+    sign = np.zeros((60, av.FEAT_DIM + 112), np.float32)
+    sign[:, 2:10] = (-0.5, 0, 0.5, 0, -0.7, 1.3, 0.7, 1.3)
+    sign[:, 10:14] = np.c_[np.full(60, -0.8), np.full(60, 2.6), np.full(60, 0.8), y]
+    sign[:, av.O + 63:av.O + 126] = np.tile(np.c_[np.full(60, 0.8), y, np.zeros(60)], 21)
+    sign[:, av.FEAT_DIM - 1] = 1
+    same = av.vary(sign, av.Avatar())
+    assert np.allclose(same, sign, atol=1e-5)                              # the neutral avatar changes nothing
+    s, joins = av.compose([sign, sign, sign], av.Avatar.random(rng), rng)
+    assert s.shape[1] == sign.shape[1] and np.isfinite(s).all() and len(joins) == 2
+    assert set(np.unique(s[:, av.FEAT_DIM - 2:av.FEAT_DIM])) <= {0.0, 1.0}
+    assert (s[joins[0][0]:joins[1][1], 13] < av.REST_Y).all()              # no rest between signs
     from continuous import ufpb
     assert ufpb.norm_gloss("EU NÃO_TER DOCUMENTO&PAPEL 1S_PEDIR_2S E-MAIL [PONTO]") == (
         "EU", "NÃO", "TER", "DOCUMENTO", "PEDIR", "EMAIL")

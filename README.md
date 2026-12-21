@@ -240,6 +240,15 @@ or `VER OUTRO SERVIÇO` as *vi outros serviços*. The UECE labels were removed f
 setting was tuned on UFPB sentences only. These are pseudo-glosses made from the reference sentences and kept in
 Portuguese order, so real recognised signs will score worse. The LLM backend has not been measured yet.
 
+**Pilot: new sentences from isolated signs** (`continuous/avatars.py`; not used in training yet). It joins real
+recordings of isolated signs, as points, into sentences nobody recorded, with a variable body, amplitude and speed
+("avatars"). On 20 made-up sentences x 3 avatars from MINDS-Libras: hands no longer rest between signs, and the
+length per sign follows 5,095 real UECE recordings (15.5 frames per extra sign). The isolated-sign model still
+recognises every varied sign, but it was trained on those same recordings. The limit is variety: an avatar moves the
+wrists by 0.07 shoulder widths, a second take by the same person by 0.14, another person by 0.33. So avatars add
+sentences, not signers. In UECE, 45 signs exist in isolation, enough to build 14 of its 130 multi-sign sentences.
+VLibras is not used: its terms allow accessibility translation only.
+
 `continuous/diagnose.py` re-evaluates saved models and keeps every prediction. It reports error types, confusions,
 WER per signer and sentence, and how often a wrong output is exactly another known sentence (memorisation). It
 also reports how often each signer's hands go undetected.
@@ -326,6 +335,7 @@ continuous/train.py        training (GPU augmentation, concatenation, time maski
 continuous/gloss.py        draft pseudo-glosses and intents for the UECE labels; order-free nearest-label matching
 continuous/diagnose.py     error analysis: types, confusions, copies of training sentences, per signer and sentence
 continuous/stage2.py       glosses -> meaning (nearest label) or Portuguese sentence (any OpenAI-compatible LLM, or compose)
+continuous/avatars.py      pilot: new sentences from isolated-sign landmarks, varied body and movement, and a video of them
 continuous/ufpb.py         UFPB gloss-Portuguese text pairs: cleaning, gloss table check, the free `compose` backend
 continuous/synthetic.py    smoke test on a synthetic dataset in the UECE layout
 web/                       live browser demo (MediaPipe JS + the GRU in plain JavaScript), static files
