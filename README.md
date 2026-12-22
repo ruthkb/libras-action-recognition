@@ -206,7 +206,7 @@ Cost: about 1.64 M parameters and a peak of 240 MB of VRAM. The run took 2 h 56 
 20-40 s and was restarted with 95 °C; the CPU still reached 100 °C, the GPU only 75 °C. The CPU is the bottleneck
 here: augmentation and batching run there.
 
-**Round 2 (code ready, results pending).** The first round suggests the model memorises whole sentences, and that
+**Round 2.** The first round suggests the model memorises whole sentences, and that
 part of the target is Portuguese grammar rather than signs. The second round tests both, in two stages:
 
 1. **Stage 1, signs.** Optional **pseudo-gloss** targets (`--target gloss`): `continuous/gloss.py` drops the words
@@ -223,7 +223,29 @@ part of the target is Portuguese grammar rather than signs. The second round tes
    gloss-Portuguese pairs of the UFPB text corpora: free, offline and open-vocabulary, but rougher Portuguese.
    `--oracle` measures stage 2 alone, from perfect glosses.
 
-Already measured, with no GPU: with perfect glosses and the sentence itself removed from the menu (a sentence the
+**Results** (one run per experiment, one seed; `python -m continuous.compare`). The gloss model is scored on
+pseudo-glosses and the others on words, so all outputs are converted to pseudo-glosses first. New sentences: mean of
+three folds of 17 sentences. Known sentences: the official split.
+
+| Experiment | Error, new sentences | Right, new | Copies among wrong, new | Error, known sentences |
+|---|---|---|---|---|
+| `base`: round 1 settings | 49.6 % | 6.4 % | 45 % | 11.8 % |
+| `concat`: + joined recordings, time masks | 46.1 % | 8.8 % | 46 % | 10.1 % |
+| `gloss`: `concat` + pseudo-gloss targets | **42.3 %** | 13.9 % | 41 % | **9.8 %** |
+| `conv`: `concat` + local context, no GRU | 43.4 % | **16.1 %** | **32 %** | 30.4 % |
+
+- Pseudo-glosses help on new sentences: −7.4 points against `base` (95 % interval −12.1 to −3.4, resampling
+  sentences), at no cost on known ones. The raw numbers (54.8 % to 42.3 %) overstate it: 5 of those points are only the
+  change of scale.
+- `concat` alone is not clearly better (−3.5, interval −7.9 to +0.7) and does not reduce copying.
+- `conv` cannot see a whole sentence at once. It copies known sentences less, but its error on known sentences is
+  almost three times higher. This supports the memorisation reading: part of the low error on known sentences comes
+  from recognising the whole sentence, not its signs.
+- `gloss` and `conv` cannot be ranked with this data, and new sentences are still far from usable.
+- Stage 2 `compose` on real `gloss` output gives 64.2 % WER in Portuguese on new sentences. `concat`, which writes
+  Portuguese directly, gives 50.7 %. So the two-stage route is **not** better yet; the LLM backend is untested.
+
+Stage 2 alone, with no GPU: with perfect glosses and the sentence itself removed from the menu (a sentence the
 application does not know), the nearest other label has the right intent for 72 % of the 131 multi-word labels.
 It also shows what is lost: *cartão de débito* comes back as *cartão de crédito*.
 
@@ -335,6 +357,7 @@ continuous/train.py        training (GPU augmentation, concatenation, time maski
 continuous/gloss.py        draft pseudo-glosses and intents for the UECE labels; order-free nearest-label matching
 continuous/diagnose.py     error analysis: types, confusions, copies of training sentences, per signer and sentence
 continuous/stage2.py       glosses -> meaning (nearest label) or Portuguese sentence (any OpenAI-compatible LLM, or compose)
+continuous/compare.py      round-2 experiments on one scale (pseudo-glosses), with intervals
 continuous/avatars.py      pilot: new sentences from isolated-sign landmarks, varied body and movement, and a video of them
 continuous/ufpb.py         UFPB gloss-Portuguese text pairs: cleaning, gloss table check, the free `compose` backend
 continuous/synthetic.py    smoke test on a synthetic dataset in the UECE layout

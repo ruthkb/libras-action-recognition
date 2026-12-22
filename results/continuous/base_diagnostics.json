@@ -1,0 +1,1286 @@
+{
+ "folder": "results/continuous/base",
+ "splits": {
+  "official": {
+   "n": 1065,
+   "ref_tokens": 4199,
+   "wer": 0.12717313646106215,
+   "substitutions": 0.0600142891164563,
+   "deletions": 0.044534412955465584,
+   "insertions": 0.02262443438914027,
+   "sentence_accuracy": 0.7098591549295775,
+   "wer_content": 0.12332928311057108,
+   "wer_by_signer": {
+    "INFORMANTE 1": 0.050724637681159424,
+    "INFORMANTE 2": 0.11834319526627218,
+    "INFORMANTE 3": 0.10416666666666667,
+    "INFORMANTE 4": 0.21223021582733814,
+    "INFORMANTE 5": 0.1366181410974244
+   },
+   "worst_labels": [
+    {
+     "label": "cômodo",
+     "wer": 3.0,
+     "n": 6
+    },
+    {
+     "label": "raio",
+     "wer": 2.0,
+     "n": 6
+    },
+    {
+     "label": "religar",
+     "wer": 1.5,
+     "n": 6
+    },
+    {
+     "label": "escolher outro dia",
+     "wer": 1.2222222222222223,
+     "n": 6
+    },
+    {
+     "label": "trinta",
+     "wer": 1.0,
+     "n": 6
+    },
+    {
+     "label": "somente alguns cômodos",
+     "wer": 1.0,
+     "n": 6
+    },
+    {
+     "label": "sim confirmo",
+     "wer": 1.0,
+     "n": 6
+    },
+    {
+     "label": "poste",
+     "wer": 1.0,
+     "n": 6
+    },
+    {
+     "label": "luz",
+     "wer": 1.0,
+     "n": 6
+    },
+    {
+     "label": "anterior",
+     "wer": 1.0,
+     "n": 6
+    },
+    {
+     "label": "eu estou sem energia",
+     "wer": 0.9583333333333334,
+     "n": 6
+    },
+    {
+     "label": "faltou energia em toda a minha rua",
+     "wer": 0.8571428571428571,
+     "n": 6
+    },
+    {
+     "label": "religar a luz",
+     "wer": 0.8333333333333334,
+     "n": 6
+    },
+    {
+     "label": "eu quero ver",
+     "wer": 0.8333333333333334,
+     "n": 6
+    },
+    {
+     "label": "energia",
+     "wer": 0.8333333333333334,
+     "n": 6
+    }
+   ],
+   "best_labels": [
+    {
+     "label": "a energia caiu na casa toda",
+     "wer": 0.0,
+     "n": 6
+    },
+    {
+     "label": "a energia está oscilando há mais de sete dias",
+     "wer": 0.0,
+     "n": 6
+    },
+    {
+     "label": "a luz caiu em alguns cômodos",
+     "wer": 0.0,
+     "n": 6
+    },
+    {
+     "label": "ainda",
+     "wer": 0.0,
+     "n": 6
+    },
+    {
+     "label": "alterar data de vencimento",
+     "wer": 0.0,
+     "n": 6
+    },
+    {
+     "label": "alterar o dia da fatura",
+     "wer": 0.0,
+     "n": 6
+    },
+    {
+     "label": "atualizar data de vencimento da minha fatura",
+     "wer": 0.0,
+     "n": 6
+    },
+    {
+     "label": "avançar",
+     "wer": 0.0,
+     "n": 6
+    },
+    {
+     "label": "cadastrar",
+     "wer": 0.0,
+     "n": 6
+    },
+    {
+     "label": "cadastrar conta digital",
+     "wer": 0.0,
+     "n": 6
+    }
+   ],
+   "top_substitutions": [
+    {
+     "ref": "10",
+     "hyp": "15",
+     "count": 12
+    },
+    {
+     "ref": "outro",
+     "hyp": "o",
+     "count": 6
+    },
+    {
+     "ref": "luz",
+     "hyp": "energia",
+     "count": 6
+    },
+    {
+     "ref": "trinta",
+     "hyp": "comum",
+     "count": 6
+    },
+    {
+     "ref": "religar",
+     "hyp": "anterior",
+     "count": 6
+    },
+    {
+     "ref": "a",
+     "hyp": "sem",
+     "count": 6
+    },
+    {
+     "ref": "poste",
+     "hyp": "oscilar",
+     "count": 6
+    },
+    {
+     "ref": "confirmo",
+     "hyp": "certo",
+     "count": 6
+    },
+    {
+     "ref": "sem",
+     "hyp": "em",
+     "count": 6
+    },
+    {
+     "ref": "estou",
+     "hyp": "energia",
+     "count": 6
+    },
+    {
+     "ref": "eu",
+     "hyp": "tem",
+     "count": 6
+    },
+    {
+     "ref": "energia",
+     "hyp": "luz",
+     "count": 6
+    },
+    {
+     "ref": "cômodo",
+     "hyp": "cômodos",
+     "count": 6
+    },
+    {
+     "ref": "whatsapp",
+     "hyp": "e-mail",
+     "count": 6
+    },
+    {
+     "ref": "cômodos",
+     "hyp": "cômodo",
+     "count": 6
+    },
+    {
+     "ref": "15",
+     "hyp": "10",
+     "count": 6
+    },
+    {
+     "ref": "a",
+     "hyp": "de",
+     "count": 5
+    },
+    {
+     "ref": "faturamento",
+     "hyp": "consumo",
+     "count": 5
+    },
+    {
+     "ref": "ver",
+     "hyp": "dia",
+     "count": 5
+    },
+    {
+     "ref": "energia",
+     "hyp": "casa",
+     "count": 5
+    }
+   ],
+   "single_sign_confusions": [
+    {
+     "ref": "anterior",
+     "hyp": "página anterior",
+     "count": 6
+    },
+    {
+     "ref": "trinta",
+     "hyp": "comum",
+     "count": 6
+    },
+    {
+     "ref": "poste",
+     "hyp": "oscilar",
+     "count": 6
+    },
+    {
+     "ref": "raio",
+     "hyp": "caiu um raio",
+     "count": 6
+    },
+    {
+     "ref": "cômodo",
+     "hyp": "somente alguns cômodos",
+     "count": 6
+    },
+    {
+     "ref": "energia",
+     "hyp": "ainda",
+     "count": 5
+    },
+    {
+     "ref": "alguns",
+     "hyp": "mesmo",
+     "count": 4
+    },
+    {
+     "ref": "vencimento",
+     "hyp": "próxima",
+     "count": 4
+    },
+    {
+     "ref": "religar",
+     "hyp": "página anterior",
+     "count": 3
+    },
+    {
+     "ref": "religar",
+     "hyp": "anterior",
+     "count": 3
+    },
+    {
+     "ref": "já",
+     "hyp": "raio",
+     "count": 3
+    },
+    {
+     "ref": "luz",
+     "hyp": "oscilar",
+     "count": 3
+    },
+    {
+     "ref": "luz",
+     "hyp": "raio",
+     "count": 3
+    },
+    {
+     "ref": "oscilar",
+     "hyp": "luz",
+     "count": 3
+    },
+    {
+     "ref": "oscilar",
+     "hyp": "luz oscilando",
+     "count": 3
+    },
+    {
+     "ref": "mesmo",
+     "hyp": "whatsapp",
+     "count": 1
+    },
+    {
+     "ref": "faltar",
+     "hyp": "digital",
+     "count": 1
+    },
+    {
+     "ref": "digital",
+     "hyp": "energia",
+     "count": 1
+    },
+    {
+     "ref": "digital",
+     "hyp": "faltar",
+     "count": 1
+    },
+    {
+     "ref": "informar",
+     "hyp": "energia",
+     "count": 1
+    }
+   ],
+   "wrong_outputs_that_are_another_label": 0.4886731391585761,
+   "copy_examples": [
+    {
+     "ref": "anterior",
+     "greedy": "página anterior"
+    },
+    {
+     "ref": "anterior",
+     "greedy": "página anterior"
+    },
+    {
+     "ref": "anterior",
+     "greedy": "página anterior"
+    },
+    {
+     "ref": "anterior",
+     "greedy": "página anterior"
+    },
+    {
+     "ref": "anterior",
+     "greedy": "página anterior"
+    },
+    {
+     "ref": "anterior",
+     "greedy": "página anterior"
+    },
+    {
+     "ref": "escolher outro dia",
+     "greedy": "escolher vencimento para o dia 15"
+    },
+    {
+     "ref": "escolher outro dia",
+     "greedy": "escolher vencimento para o dia 01"
+    },
+    {
+     "ref": "escolher outro dia",
+     "greedy": "escolher vencimento para o dia 15"
+    },
+    {
+     "ref": "escolher outro dia",
+     "greedy": "escolher vencimento para o dia 15"
+    }
+   ],
+   "phrase_list_accuracy": 0.819718309859155,
+   "intent_accuracy_nearest_label": 0.9023474178403755,
+   "target": "words"
+  },
+  "unseen-0": {
+   "n": 539,
+   "ref_tokens": 2487,
+   "wer": 0.5404101326899879,
+   "substitutions": 0.28910333735424204,
+   "deletions": 0.15359871330920788,
+   "insertions": 0.097708082026538,
+   "sentence_accuracy": 0.04823747680890538,
+   "wer_content": 0.46740858505564387,
+   "wer_by_signer": {
+    "INFORMANTE 1": 0.5111111111111111,
+    "INFORMANTE 2": 0.5903614457831325,
+    "INFORMANTE 3": 0.5200803212851406,
+    "INFORMANTE 4": 0.5140562248995983,
+    "INFORMANTE 5": 0.5662650602409639
+   },
+   "worst_labels": [
+    {
+     "label": "alterar data de vencimento",
+     "wer": 1.1333333333333333,
+     "n": 30
+    },
+    {
+     "label": "sim confirmo",
+     "wer": 1.0,
+     "n": 30
+    },
+    {
+     "label": "mudar a forma de pagamento",
+     "wer": 1.0,
+     "n": 30
+    },
+    {
+     "label": "eu quero ver",
+     "wer": 1.0,
+     "n": 30
+    },
+    {
+     "label": "energia oscilando",
+     "wer": 0.7666666666666667,
+     "n": 30
+    },
+    {
+     "label": "energia está instável",
+     "wer": 0.7222222222222222,
+     "n": 30
+    },
+    {
+     "label": "sim quero mudar",
+     "wer": 0.6777777777777778,
+     "n": 30
+    },
+    {
+     "label": "um poste caiu",
+     "wer": 0.6666666666666666,
+     "n": 30
+    },
+    {
+     "label": "receber pelo whatsapp",
+     "wer": 0.6666666666666666,
+     "n": 30
+    },
+    {
+     "label": "receber pelo e-mail",
+     "wer": 0.6666666666666666,
+     "n": 30
+    },
+    {
+     "label": "não quero obrigado",
+     "wer": 0.6666666666666666,
+     "n": 29
+    },
+    {
+     "label": "eu quero pagar as minhas faturas em aberto",
+     "wer": 0.5458333333333333,
+     "n": 30
+    },
+    {
+     "label": "eu quero pagar com o cartão de crédito",
+     "wer": 0.4375,
+     "n": 30
+    },
+    {
+     "label": "oi eu quero religar minha luz",
+     "wer": 0.3611111111111111,
+     "n": 30
+    },
+    {
+     "label": "quero alterar a forma de pagamento para pix",
+     "wer": 0.3375,
+     "n": 60
+    }
+   ],
+   "best_labels": [
+    {
+     "label": "eu quero cadastrar meu whatsapp",
+     "wer": 0.03333333333333333,
+     "n": 30
+    },
+    {
+     "label": "escolher vencimento para o dia 01",
+     "wer": 0.16666666666666666,
+     "n": 30
+    },
+    {
+     "label": "quero alterar a forma de pagamento para pix",
+     "wer": 0.3375,
+     "n": 60
+    },
+    {
+     "label": "oi eu quero religar minha luz",
+     "wer": 0.3611111111111111,
+     "n": 30
+    },
+    {
+     "label": "eu quero pagar com o cartão de crédito",
+     "wer": 0.4375,
+     "n": 30
+    },
+    {
+     "label": "eu quero pagar as minhas faturas em aberto",
+     "wer": 0.5458333333333333,
+     "n": 30
+    },
+    {
+     "label": "não quero obrigado",
+     "wer": 0.6666666666666666,
+     "n": 29
+    },
+    {
+     "label": "receber pelo e-mail",
+     "wer": 0.6666666666666666,
+     "n": 30
+    },
+    {
+     "label": "receber pelo whatsapp",
+     "wer": 0.6666666666666666,
+     "n": 30
+    },
+    {
+     "label": "um poste caiu",
+     "wer": 0.6666666666666666,
+     "n": 30
+    }
+   ],
+   "top_substitutions": [
+    {
+     "ref": "de",
+     "hyp": "minha",
+     "count": 31
+    },
+    {
+     "ref": "confirmo",
+     "hyp": "certo",
+     "count": 30
+    },
+    {
+     "ref": "poste",
+     "hyp": "árvore",
+     "count": 30
+    },
+    {
+     "ref": "um",
+     "hyp": "uma",
+     "count": 30
+    },
+    {
+     "ref": "vencimento",
+     "hyp": "conta",
+     "count": 29
+    },
+    {
+     "ref": "para",
+     "hyp": "da",
+     "count": 27
+    },
+    {
+     "ref": "quero",
+     "hyp": "não",
+     "count": 25
+    },
+    {
+     "ref": "01",
+     "hyp": "15",
+     "count": 25
+    },
+    {
+     "ref": "oscilando",
+     "hyp": "oscilar",
+     "count": 21
+    },
+    {
+     "ref": "alterar",
+     "hyp": "vencimento",
+     "count": 20
+    },
+    {
+     "ref": "instável",
+     "hyp": "fraca",
+     "count": 18
+    },
+    {
+     "ref": "pagamento",
+     "hyp": "errado",
+     "count": 18
+    },
+    {
+     "ref": "data",
+     "hyp": "da",
+     "count": 17
+    },
+    {
+     "ref": "ver",
+     "hyp": "sei",
+     "count": 14
+    },
+    {
+     "ref": "o",
+     "hyp": "a",
+     "count": 12
+    },
+    {
+     "ref": "com",
+     "hyp": "a",
+     "count": 12
+    },
+    {
+     "ref": "para",
+     "hyp": "de",
+     "count": 12
+    },
+    {
+     "ref": "o",
+     "hyp": "para",
+     "count": 10
+    },
+    {
+     "ref": "alterar",
+     "hyp": "mudar",
+     "count": 9
+    },
+    {
+     "ref": "aberto",
+     "hyp": "fatura",
+     "count": 9
+    }
+   ],
+   "single_sign_confusions": [],
+   "wrong_outputs_that_are_another_label": 0.3723196881091618,
+   "copy_examples": [
+    {
+     "ref": "energia está instável",
+     "greedy": "dez"
+    },
+    {
+     "ref": "energia está instável",
+     "greedy": "dez"
+    },
+    {
+     "ref": "energia está instável",
+     "greedy": "dez"
+    },
+    {
+     "ref": "energia está instável",
+     "greedy": "dez"
+    },
+    {
+     "ref": "energia está instável",
+     "greedy": "dez"
+    },
+    {
+     "ref": "sim confirmo",
+     "greedy": "sim está certo"
+    },
+    {
+     "ref": "sim confirmo",
+     "greedy": "sim está certo"
+    },
+    {
+     "ref": "sim confirmo",
+     "greedy": "sim está certo"
+    },
+    {
+     "ref": "sim confirmo",
+     "greedy": "sim está certo"
+    },
+    {
+     "ref": "sim confirmo",
+     "greedy": "sim está certo"
+    }
+   ],
+   "phrase_list_accuracy": 0.20593692022263452,
+   "intent_accuracy_nearest_label": 0.6326530612244898,
+   "target": "words"
+  },
+  "unseen-1": {
+   "n": 510,
+   "ref_tokens": 2370,
+   "wer": 0.5434599156118144,
+   "substitutions": 0.28649789029535866,
+   "deletions": 0.19198312236286919,
+   "insertions": 0.06497890295358649,
+   "sentence_accuracy": 0.013725490196078431,
+   "wer_content": 0.5244791666666667,
+   "wer_by_signer": {
+    "INFORMANTE 1": 0.5569620253164557,
+    "INFORMANTE 2": 0.5253164556962026,
+    "INFORMANTE 3": 0.5232067510548524,
+    "INFORMANTE 4": 0.580168776371308,
+    "INFORMANTE 5": 0.5316455696202531
+   },
+   "worst_labels": [
+    {
+     "label": "alterar data de vencimento",
+     "wer": 1.025,
+     "n": 30
+    },
+    {
+     "label": "dia 15",
+     "wer": 1.0,
+     "n": 30
+    },
+    {
+     "label": "dia 30",
+     "wer": 0.9833333333333333,
+     "n": 30
+    },
+    {
+     "label": "religar com urgência",
+     "wer": 0.9666666666666667,
+     "n": 30
+    },
+    {
+     "label": "eu quero pagar com o pix",
+     "wer": 0.7666666666666667,
+     "n": 30
+    },
+    {
+     "label": "cadastrar meu whatsapp",
+     "wer": 0.6666666666666666,
+     "n": 30
+    },
+    {
+     "label": "sim eu quero",
+     "wer": 0.6555555555555556,
+     "n": 30
+    },
+    {
+     "label": "eu quero pagar todas as minhas faturas em aberto",
+     "wer": 0.6148148148148148,
+     "n": 30
+    },
+    {
+     "label": "desejo mudar para o dia 30",
+     "wer": 0.5888888888888889,
+     "n": 30
+    },
+    {
+     "label": "religar a luz",
+     "wer": 0.5777777777777777,
+     "n": 30
+    },
+    {
+     "label": "eu quero a luz de volta",
+     "wer": 0.5444444444444444,
+     "n": 30
+    },
+    {
+     "label": "quero ver mais informações sobre",
+     "wer": 0.52,
+     "n": 30
+    },
+    {
+     "label": "oi eu quero religar minha luz",
+     "wer": 0.3611111111111111,
+     "n": 30
+    },
+    {
+     "label": "cadastrar conta digital",
+     "wer": 0.3,
+     "n": 30
+    },
+    {
+     "label": "oi eu desejo alterar minha conta digital",
+     "wer": 0.23333333333333334,
+     "n": 30
+    }
+   ],
+   "best_labels": [
+    {
+     "label": "quero mudar para o dia 01",
+     "wer": 0.17222222222222222,
+     "n": 30
+    },
+    {
+     "label": "quero receber no meu e-mail",
+     "wer": 0.2,
+     "n": 30
+    },
+    {
+     "label": "oi eu desejo alterar minha conta digital",
+     "wer": 0.23333333333333334,
+     "n": 30
+    },
+    {
+     "label": "cadastrar conta digital",
+     "wer": 0.3,
+     "n": 30
+    },
+    {
+     "label": "oi eu quero religar minha luz",
+     "wer": 0.3611111111111111,
+     "n": 30
+    },
+    {
+     "label": "quero ver mais informações sobre",
+     "wer": 0.52,
+     "n": 30
+    },
+    {
+     "label": "eu quero a luz de volta",
+     "wer": 0.5444444444444444,
+     "n": 30
+    },
+    {
+     "label": "religar a luz",
+     "wer": 0.5777777777777777,
+     "n": 30
+    },
+    {
+     "label": "desejo mudar para o dia 30",
+     "wer": 0.5888888888888889,
+     "n": 30
+    },
+    {
+     "label": "eu quero pagar todas as minhas faturas em aberto",
+     "wer": 0.6148148148148148,
+     "n": 30
+    }
+   ],
+   "top_substitutions": [
+    {
+     "ref": "e-mail",
+     "hyp": "whatsapp",
+     "count": 30
+    },
+    {
+     "ref": "pix",
+     "hyp": "pagamento",
+     "count": 30
+    },
+    {
+     "ref": "com",
+     "hyp": "religação",
+     "count": 29
+    },
+    {
+     "ref": "de",
+     "hyp": "da",
+     "count": 28
+    },
+    {
+     "ref": "01",
+     "hyp": "10",
+     "count": 27
+    },
+    {
+     "ref": "aberto",
+     "hyp": "e-mail",
+     "count": 25
+    },
+    {
+     "ref": "30",
+     "hyp": "data",
+     "count": 25
+    },
+    {
+     "ref": "15",
+     "hyp": "data",
+     "count": 24
+    },
+    {
+     "ref": "o",
+     "hyp": "de",
+     "count": 24
+    },
+    {
+     "ref": "quero",
+     "hyp": "mudar",
+     "count": 23
+    },
+    {
+     "ref": "alterar",
+     "hyp": "mudar",
+     "count": 22
+    },
+    {
+     "ref": "volta",
+     "hyp": "luz",
+     "count": 21
+    },
+    {
+     "ref": "com",
+     "hyp": "forma",
+     "count": 18
+    },
+    {
+     "ref": "alterar",
+     "hyp": "cadastrar",
+     "count": 14
+    },
+    {
+     "ref": "pagar",
+     "hyp": "consultar",
+     "count": 14
+    },
+    {
+     "ref": "luz",
+     "hyp": "volta",
+     "count": 14
+    },
+    {
+     "ref": "urgência",
+     "hyp": "oscilando",
+     "count": 13
+    },
+    {
+     "ref": "para",
+     "hyp": "quero",
+     "count": 13
+    },
+    {
+     "ref": "urgência",
+     "hyp": "comum",
+     "count": 12
+    },
+    {
+     "ref": "luz",
+     "hyp": "oscilar",
+     "count": 11
+    }
+   ],
+   "single_sign_confusions": [],
+   "wrong_outputs_that_are_another_label": 0.35984095427435386,
+   "copy_examples": [
+    {
+     "ref": "quero receber no meu e-mail",
+     "greedy": "quero receber no meu whatsapp"
+    },
+    {
+     "ref": "quero receber no meu e-mail",
+     "greedy": "quero receber no meu whatsapp"
+    },
+    {
+     "ref": "quero receber no meu e-mail",
+     "greedy": "quero receber no meu whatsapp"
+    },
+    {
+     "ref": "quero receber no meu e-mail",
+     "greedy": "quero receber no meu whatsapp"
+    },
+    {
+     "ref": "quero receber no meu e-mail",
+     "greedy": "quero receber no meu whatsapp"
+    },
+    {
+     "ref": "quero receber no meu e-mail",
+     "greedy": "quero receber no meu whatsapp"
+    },
+    {
+     "ref": "quero receber no meu e-mail",
+     "greedy": "quero receber no meu whatsapp"
+    },
+    {
+     "ref": "quero receber no meu e-mail",
+     "greedy": "quero receber no meu whatsapp"
+    },
+    {
+     "ref": "quero receber no meu e-mail",
+     "greedy": "quero receber no meu whatsapp"
+    },
+    {
+     "ref": "quero receber no meu e-mail",
+     "greedy": "quero receber no meu whatsapp"
+    }
+   ],
+   "phrase_list_accuracy": 0.17450980392156862,
+   "intent_accuracy_nearest_label": 0.6254901960784314,
+   "target": "words"
+  },
+  "unseen-2": {
+   "n": 509,
+   "ref_tokens": 2754,
+   "wer": 0.5602759622367466,
+   "substitutions": 0.28104575163398693,
+   "deletions": 0.2672476397966594,
+   "insertions": 0.011982570806100218,
+   "sentence_accuracy": 0.003929273084479371,
+   "wer_content": 0.5364372469635628,
+   "wer_by_signer": {
+    "INFORMANTE 1": 0.5271739130434783,
+    "INFORMANTE 2": 0.5489130434782609,
+    "INFORMANTE 3": 0.5434782608695652,
+    "INFORMANTE 4": 0.5833333333333334,
+    "INFORMANTE 5": 0.5989010989010989
+   },
+   "worst_labels": [
+    {
+     "label": "a energia caiu na casa toda",
+     "wer": 0.9722222222222222,
+     "n": 30
+    },
+    {
+     "label": "alterar o dia da fatura",
+     "wer": 0.92,
+     "n": 30
+    },
+    {
+     "label": "faltou energia em toda a minha rua",
+     "wer": 0.9142857142857143,
+     "n": 30
+    },
+    {
+     "label": "cadastrar meu whatsapp",
+     "wer": 0.8888888888888888,
+     "n": 30
+    },
+    {
+     "label": "religar com urgência",
+     "wer": 0.7888888888888889,
+     "n": 30
+    },
+    {
+     "label": "sim confirmo o pagamento",
+     "wer": 0.7416666666666667,
+     "n": 30
+    },
+    {
+     "label": "não não quero mudar",
+     "wer": 0.7416666666666667,
+     "n": 30
+    },
+    {
+     "label": "eu quero pagar todas as minhas faturas em aberto",
+     "wer": 0.5962962962962963,
+     "n": 30
+    },
+    {
+     "label": "dia 01",
+     "wer": 0.5833333333333334,
+     "n": 30
+    },
+    {
+     "label": "quero alterar a forma de pagamento para cartão de débito",
+     "wer": 0.5533333333333333,
+     "n": 30
+    },
+    {
+     "label": "cadastrar um e-mail",
+     "wer": 0.5222222222222223,
+     "n": 30
+    },
+    {
+     "label": "quero alterar a forma de pagamento para cartão de crédito",
+     "wer": 0.4666666666666667,
+     "n": 30
+    },
+    {
+     "label": "cadastrar conta digital",
+     "wer": 0.3333333333333333,
+     "n": 30
+    },
+    {
+     "label": "quero receber no meu e-mail",
+     "wer": 0.2,
+     "n": 30
+    },
+    {
+     "label": "escolher vencimento para o dia 01",
+     "wer": 0.2,
+     "n": 30
+    }
+   ],
+   "best_labels": [
+    {
+     "label": "escolher vencimento para o dia 30",
+     "wer": 0.17222222222222222,
+     "n": 30
+    },
+    {
+     "label": "quero mudar para o dia 10",
+     "wer": 0.1896551724137931,
+     "n": 29
+    },
+    {
+     "label": "escolher vencimento para o dia 01",
+     "wer": 0.2,
+     "n": 30
+    },
+    {
+     "label": "quero receber no meu e-mail",
+     "wer": 0.2,
+     "n": 30
+    },
+    {
+     "label": "cadastrar conta digital",
+     "wer": 0.3333333333333333,
+     "n": 30
+    },
+    {
+     "label": "quero alterar a forma de pagamento para cartão de crédito",
+     "wer": 0.4666666666666667,
+     "n": 30
+    },
+    {
+     "label": "cadastrar um e-mail",
+     "wer": 0.5222222222222223,
+     "n": 30
+    },
+    {
+     "label": "quero alterar a forma de pagamento para cartão de débito",
+     "wer": 0.5533333333333333,
+     "n": 30
+    },
+    {
+     "label": "dia 01",
+     "wer": 0.5833333333333334,
+     "n": 30
+    },
+    {
+     "label": "eu quero pagar todas as minhas faturas em aberto",
+     "wer": 0.5962962962962963,
+     "n": 30
+    }
+   ],
+   "top_substitutions": [
+    {
+     "ref": "01",
+     "hyp": "15",
+     "count": 49
+    },
+    {
+     "ref": "e-mail",
+     "hyp": "whatsapp",
+     "count": 30
+    },
+    {
+     "ref": "10",
+     "hyp": "30",
+     "count": 28
+    },
+    {
+     "ref": "para",
+     "hyp": "o",
+     "count": 27
+    },
+    {
+     "ref": "30",
+     "hyp": "15",
+     "count": 27
+    },
+    {
+     "ref": "rua",
+     "hyp": "fraca",
+     "count": 27
+    },
+    {
+     "ref": "cadastrar",
+     "hyp": "modificar",
+     "count": 25
+    },
+    {
+     "ref": "não",
+     "hyp": "sim",
+     "count": 24
+    },
+    {
+     "ref": "urgência",
+     "hyp": "energia",
+     "count": 24
+    },
+    {
+     "ref": "aberto",
+     "hyp": "e-mail",
+     "count": 23
+    },
+    {
+     "ref": "não",
+     "hyp": "quero",
+     "count": 22
+    },
+    {
+     "ref": "cartão",
+     "hyp": "o",
+     "count": 20
+    },
+    {
+     "ref": "minha",
+     "hyp": "está",
+     "count": 20
+    },
+    {
+     "ref": "com",
+     "hyp": "a",
+     "count": 19
+    },
+    {
+     "ref": "whatsapp",
+     "hyp": "digital",
+     "count": 18
+    },
+    {
+     "ref": "pagamento",
+     "hyp": "pix",
+     "count": 15
+    },
+    {
+     "ref": "o",
+     "hyp": "está",
+     "count": 13
+    },
+    {
+     "ref": "da",
+     "hyp": "o",
+     "count": 12
+    },
+    {
+     "ref": "para",
+     "hyp": "com",
+     "count": 12
+    },
+    {
+     "ref": "toda",
+     "hyp": "cair",
+     "count": 11
+    }
+   ],
+   "single_sign_confusions": [],
+   "wrong_outputs_that_are_another_label": 0.47534516765285995,
+   "copy_examples": [
+    {
+     "ref": "a energia caiu na casa toda",
+     "greedy": "cair"
+    },
+    {
+     "ref": "a energia caiu na casa toda",
+     "greedy": "toda"
+    },
+    {
+     "ref": "a energia caiu na casa toda",
+     "greedy": "cair"
+    },
+    {
+     "ref": "a energia caiu na casa toda",
+     "greedy": "cair"
+    },
+    {
+     "ref": "a energia caiu na casa toda",
+     "greedy": "toda"
+    },
+    {
+     "ref": "a energia caiu na casa toda",
+     "greedy": "cair"
+    },
+    {
+     "ref": "cadastrar conta digital",
+     "greedy": "modificar conta digital"
+    },
+    {
+     "ref": "cadastrar conta digital",
+     "greedy": "modificar conta digital"
+    },
+    {
+     "ref": "cadastrar conta digital",
+     "greedy": "modificar conta digital"
+    },
+    {
+     "ref": "cadastrar conta digital",
+     "greedy": "modificar conta digital"
+    }
+   ],
+   "phrase_list_accuracy": 0.04518664047151277,
+   "intent_accuracy_nearest_label": 0.6326129666011788,
+   "target": "words"
+  }
+ }
+}

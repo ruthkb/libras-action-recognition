@@ -1,0 +1,151 @@
+{
+ "input": "unseen-0",
+ "backend": "intent",
+ "model": null,
+ "base_url": null,
+ "language": "português do Brasil",
+ "leave_one_out": false,
+ "shots": [],
+ "metrics": {
+  "n": 539,
+  "exact_sentence": 0.19109461966604824,
+  "wer": 0.521913952553277,
+  "wer_content_words": 0.48436671966083733,
+  "intent_accuracy": 0.7346938775510204,
+  "seconds": 1.1,
+  "multiword": {
+   "n": 539,
+   "exact_sentence": 0.19109461966604824,
+   "wer": 0.521913952553277,
+   "wer_content_words": 0.48436671966083733,
+   "intent_accuracy": 0.7346938775510204
+  }
+ },
+ "examples": [
+  {
+   "gloss": "MUDAR DATA DESEJAR MEU CONTA",
+   "ref": "alterar data de vencimento",
+   "out": "oi eu desejo alterar a data de vencimento da minha conta"
+  },
+  {
+   "gloss": "EU QUERER ALTERAR PAGAR MEU FATURA",
+   "ref": "eu quero pagar as minhas faturas em aberto",
+   "out": "eu quero pagar as minhas faturas em aberto"
+  },
+  {
+   "gloss": "ENERGIA",
+   "ref": "energia está instável",
+   "out": "energia"
+  },
+  {
+   "gloss": "EU QUERER ALTERAR FORMA PAGAR CARTÃO CRÉDITO",
+   "ref": "eu quero pagar com o cartão de crédito",
+   "out": "eu quero pagar com o cartão de crédito"
+  },
+  {
+   "gloss": "SIM CERTO",
+   "ref": "sim confirmo",
+   "out": "sim está certo"
+  },
+  {
+   "gloss": "JÁ SABER",
+   "ref": "eu quero ver",
+   "out": "já"
+  },
+  {
+   "gloss": "QUERER",
+   "ref": "não quero obrigado",
+   "out": "quero"
+  },
+  {
+   "gloss": "WHATSAPP",
+   "ref": "receber pelo whatsapp",
+   "out": "whatsapp"
+  },
+  {
+   "gloss": "EU QUERER FORMA CARTÃO",
+   "ref": "quero alterar a forma de pagamento para pix",
+   "out": "eu quero pagar com o cartão de crédito"
+  },
+  {
+   "gloss": "ESCOLHER VENCIMENTO DIA 10",
+   "ref": "escolher vencimento para o dia 01",
+   "out": "escolher vencimento para o dia 10"
+  },
+  {
+   "gloss": "SIM EU QUERER",
+   "ref": "sim quero mudar",
+   "out": "sim eu quero"
+  },
+  {
+   "gloss": "ÁRVORE CAIR",
+   "ref": "um poste caiu",
+   "out": "uma árvore caiu"
+  },
+  {
+   "gloss": "QUERER ALTERAR FORMA PAGAMENTO CARTÃO",
+   "ref": "quero alterar a forma de pagamento para pix",
+   "out": "quero alterar a forma de pagamento para cartão de crédito"
+  },
+  {
+   "gloss": "EU QUERER CADASTRAR MEU WHATSAPP CADASTRAR",
+   "ref": "eu quero cadastrar meu whatsapp",
+   "out": "eu quero cadastrar meu whatsapp"
+  },
+  {
+   "gloss": "OI EU QUERER LIGAR MEU LUZ VOLTAR",
+   "ref": "oi eu quero religar minha luz",
+   "out": "eu quero que liguem minha luz"
+  },
+  {
+   "gloss": "PAGAR PIX",
+   "ref": "mudar a forma de pagamento",
+   "out": "pago"
+  },
+  {
+   "gloss": "ENERGIA FRACO",
+   "ref": "energia está instável",
+   "out": "minha energia está fraca"
+  },
+  {
+   "gloss": "NÃO SABER",
+   "ref": "eu quero ver",
+   "out": "não sei"
+  },
+  {
+   "gloss": "EU QUERER FORMA PAGAMENTO CARTÃO DÉBITO",
+   "ref": "quero alterar a forma de pagamento para pix",
+   "out": "quero alterar a forma de pagamento para cartão de débito"
+  },
+  {
+   "gloss": "POSTE",
+   "ref": "um poste caiu",
+   "out": "poste"
+  },
+  {
+   "gloss": "OI EU QUERER LIGAR MEU LUZ VOLTAR",
+   "ref": "oi eu quero religar minha luz",
+   "out": "eu quero que liguem minha luz"
+  },
+  {
+   "gloss": "EU QUERER PAGAR MEU FATURA",
+   "ref": "eu quero pagar as minhas faturas em aberto",
+   "out": "eu quero pagar as minhas faturas em aberto"
+  },
+  {
+   "gloss": "DATA",
+   "ref": "eu quero ver",
+   "out": "data"
+  },
+  {
+   "gloss": "WHATSAPP",
+   "ref": "receber pelo whatsapp",
+   "out": "whatsapp"
+  },
+  {
+   "gloss": "ÁRVORE CAIR",
+   "ref": "um poste caiu",
+   "out": "uma árvore caiu"
+  }
+ ]
+}

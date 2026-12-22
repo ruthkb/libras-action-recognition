@@ -1,0 +1,151 @@
+{
+ "input": "unseen-1",
+ "backend": "compose",
+ "model": null,
+ "base_url": null,
+ "language": "português do Brasil",
+ "leave_one_out": false,
+ "shots": [],
+ "metrics": {
+  "n": 510,
+  "exact_sentence": 0.0,
+  "wer": 0.5708860759493671,
+  "wer_content_words": 0.4546875,
+  "intent_accuracy": 0.6725490196078432,
+  "seconds": 24.5,
+  "multiword": {
+   "n": 510,
+   "exact_sentence": 0.0,
+   "wer": 0.5708860759493671,
+   "wer_content_words": 0.4546875,
+   "intent_accuracy": 0.6725490196078432
+  }
+ },
+ "examples": [
+  {
+   "gloss": "MUDAR DATA VENCIMENTO MEU FATURA",
+   "ref": "alterar data de vencimento",
+   "out": "mudança de data de vencimento do meu fatura"
+  },
+  {
+   "gloss": "CONTA DIGITAL",
+   "ref": "cadastrar conta digital",
+   "out": "conta digital"
+  },
+  {
+   "gloss": "QUERER RECEBER MEU WHATSAPP",
+   "ref": "quero receber no meu e-mail",
+   "out": "quero que recebeu meu whatsapp"
+  },
+  {
+   "gloss": "RELIGAR OSCILAR",
+   "ref": "religar a luz",
+   "out": "religar oscila"
+  },
+  {
+   "gloss": "MAIS INFORMAÇÃO",
+   "ref": "quero ver mais informações sobre",
+   "out": "mais informações"
+  },
+  {
+   "gloss": "QUERER MUDAR DIA 1",
+   "ref": "quero mudar para o dia 01",
+   "out": "quero mudar o dia 1"
+  },
+  {
+   "gloss": "CADASTRAR WHATSAPP",
+   "ref": "cadastrar meu whatsapp",
+   "out": "cadastrar no whatsapp"
+  },
+  {
+   "gloss": "SIM QUERER",
+   "ref": "sim eu quero",
+   "out": "sim quero"
+  },
+  {
+   "gloss": "EU QUERER RELIGAR LUZ VOLTAR",
+   "ref": "eu quero a luz de volta",
+   "out": "eu quero religar luz voltar"
+  },
+  {
+   "gloss": "DATA",
+   "ref": "dia 15",
+   "out": "data"
+  },
+  {
+   "gloss": "RELIGAR COMUM",
+   "ref": "religar com urgência",
+   "out": "religar comum"
+  },
+  {
+   "gloss": "OI EU DESEJAR ALTERAR MEU CONTA DIGITAL",
+   "ref": "oi eu desejo alterar minha conta digital",
+   "out": "oi eu espero que altere a minha conta digital"
+  },
+  {
+   "gloss": "30",
+   "ref": "dia 30",
+   "out": "30"
+  },
+  {
+   "gloss": "ALTERAR DATA VENCIMENTO DIA 30",
+   "ref": "desejo mudar para o dia 30",
+   "out": "alterar a data de vencimento no dia 30"
+  },
+  {
+   "gloss": "EU QUERER PAGAMENTO",
+   "ref": "eu quero pagar com o pix",
+   "out": "eu quero pagamento"
+  },
+  {
+   "gloss": "OI EU QUERER RELIGAR MEU VOLTAR",
+   "ref": "oi eu quero religar minha luz",
+   "out": "oi eu quero religar minha volta"
+  },
+  {
+   "gloss": "QUERER RECEBER MEU WHATSAPP",
+   "ref": "quero receber no meu e-mail",
+   "out": "quero que recebeu meu whatsapp"
+  },
+  {
+   "gloss": "QUERER MUDAR DIA 1",
+   "ref": "quero mudar para o dia 01",
+   "out": "quero mudar o dia 1"
+  },
+  {
+   "gloss": "EU QUERER PAGAR TUDO",
+   "ref": "eu quero pagar todas as minhas faturas em aberto",
+   "out": "eu quero pagar tudo"
+  },
+  {
+   "gloss": "OI MEU DIGITAL",
+   "ref": "oi eu desejo alterar minha conta digital",
+   "out": "olá minha digital"
+  },
+  {
+   "gloss": "EU QUERER FATURA MEU FATURA",
+   "ref": "eu quero pagar com o pix",
+   "out": "eu quero fatura meu fatura"
+  },
+  {
+   "gloss": "QUERER RECEBER MEU WHATSAPP",
+   "ref": "quero receber no meu e-mail",
+   "out": "quero que recebeu meu whatsapp"
+  },
+  {
+   "gloss": "WHATSAPP",
+   "ref": "cadastrar meu whatsapp",
+   "out": "whatsapp"
+  },
+  {
+   "gloss": "EU QUERER LIGAR LUZ VOLTAR",
+   "ref": "eu quero a luz de volta",
+   "out": "eu gostaria de ligar para a luz por voltar"
+  },
+  {
+   "gloss": "OI EU DESEJAR CADASTRAR MEU CONTA DIGITAL",
+   "ref": "oi eu desejo alterar minha conta digital",
+   "out": "oi eu deseja cadastrar a minha conta digital"
+  }
+ ]
+}

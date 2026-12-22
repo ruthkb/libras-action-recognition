@@ -1,0 +1,151 @@
+{
+ "input": "unseen-2",
+ "backend": "intent",
+ "model": null,
+ "base_url": null,
+ "language": "português do Brasil",
+ "leave_one_out": false,
+ "shots": [],
+ "metrics": {
+  "n": 509,
+  "exact_sentence": 0.28094302554027506,
+  "wer": 0.37254901960784315,
+  "wer_content_words": 0.3866396761133603,
+  "intent_accuracy": 0.6522593320235757,
+  "seconds": 1.0,
+  "multiword": {
+   "n": 509,
+   "exact_sentence": 0.28094302554027506,
+   "wer": 0.37254901960784315,
+   "wer_content_words": 0.3866396761133603,
+   "intent_accuracy": 0.6522593320235757
+  }
+ },
+ "examples": [
+  {
+   "gloss": "CAIR",
+   "ref": "a energia caiu na casa toda",
+   "out": "cair"
+  },
+  {
+   "gloss": "CADASTRAR CONTA DIGITAL",
+   "ref": "cadastrar conta digital",
+   "out": "cadastrar conta digital"
+  },
+  {
+   "gloss": "QUERER RECEBER MEU WHATSAPP",
+   "ref": "quero receber no meu e-mail",
+   "out": "quero receber no meu whatsapp"
+  },
+  {
+   "gloss": "30",
+   "ref": "alterar o dia da fatura",
+   "out": "trinta"
+  },
+  {
+   "gloss": "WHATSAPP",
+   "ref": "cadastrar meu whatsapp",
+   "out": "whatsapp"
+  },
+  {
+   "gloss": "CADASTRAR TODO",
+   "ref": "cadastrar um e-mail",
+   "out": "cadastrar"
+  },
+  {
+   "gloss": "SIM PAGAR",
+   "ref": "sim confirmo o pagamento",
+   "out": "sim eu paguei"
+  },
+  {
+   "gloss": "EU QUERER PAGAR MEU TODO",
+   "ref": "eu quero pagar todas as minhas faturas em aberto",
+   "out": "eu quero pagar todas as minhas faturas em aberto"
+  },
+  {
+   "gloss": "QUERER MUDAR",
+   "ref": "não não quero mudar",
+   "out": "quero mudar"
+  },
+  {
+   "gloss": "DIA 30",
+   "ref": "dia 01",
+   "out": "dia 30"
+  },
+  {
+   "gloss": "ESCOLHER VENCIMENTO DIA 15",
+   "ref": "escolher vencimento para o dia 30",
+   "out": "escolher vencimento para o dia 15"
+  },
+  {
+   "gloss": "QUERER MUDAR DIA 30",
+   "ref": "quero mudar para o dia 10",
+   "out": "quero mudar para o dia 30"
+  },
+  {
+   "gloss": "ESCOLHER VENCIMENTO DIA 15",
+   "ref": "escolher vencimento para o dia 01",
+   "out": "escolher vencimento para o dia 15"
+  },
+  {
+   "gloss": "RELIGAR URGÊNCIA",
+   "ref": "religar com urgência",
+   "out": "religar com urgência"
+  },
+  {
+   "gloss": "MEU ENERGIA FRACO",
+   "ref": "faltou energia em toda a minha rua",
+   "out": "minha energia está fraca"
+  },
+  {
+   "gloss": "QUERER ALTERAR FORMA FATURAMENTO",
+   "ref": "quero alterar a forma de pagamento para cartão de débito",
+   "out": "quero alterar a forma de pagamento para pix"
+  },
+  {
+   "gloss": "30",
+   "ref": "alterar o dia da fatura",
+   "out": "trinta"
+  },
+  {
+   "gloss": "EMAIL",
+   "ref": "cadastrar um e-mail",
+   "out": "e-mail"
+  },
+  {
+   "gloss": "DIA 15",
+   "ref": "dia 01",
+   "out": "dia 15"
+  },
+  {
+   "gloss": "QUERER MUDAR DIA 30",
+   "ref": "quero mudar para o dia 10",
+   "out": "quero mudar para o dia 30"
+  },
+  {
+   "gloss": "MEU ENERGIA FRACO",
+   "ref": "faltou energia em toda a minha rua",
+   "out": "minha energia está fraca"
+  },
+  {
+   "gloss": "QUERER RECEBER MEU WHATSAPP",
+   "ref": "quero receber no meu e-mail",
+   "out": "quero receber no meu whatsapp"
+  },
+  {
+   "gloss": "CADASTRAR EMAIL",
+   "ref": "cadastrar um e-mail",
+   "out": "cadastrar um e-mail"
+  },
+  {
+   "gloss": "QUERER MUDAR",
+   "ref": "não não quero mudar",
+   "out": "quero mudar"
+  },
+  {
+   "gloss": "QUERER MUDAR DIA 30",
+   "ref": "quero mudar para o dia 10",
+   "out": "quero mudar para o dia 30"
+  }
+ ]
+}

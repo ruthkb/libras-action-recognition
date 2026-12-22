@@ -1,0 +1,294 @@
+{
+ "scale": "pseudo-glosses",
+ "new_sentences": {
+  "base": {
+   "gloss_error_rate": 0.4961826228467095,
+   "sentences_right": 0.06381690141079947,
+   "copies_among_wrong": 0.4488591993423494,
+   "negation_added_or_lost": 0.04528328685763763,
+   "intent_right": 0.6231770865159781,
+   "intent_right_sentence_unknown": 0.6006362323461265,
+   "error_by_number_of_glosses": {
+    "2-3": 0.6742000550736611,
+    "4+": 0.3919063741719266
+   }
+  },
+  "concat": {
+   "gloss_error_rate": 0.4613963592969011,
+   "sentences_right": 0.08789013253691069,
+   "copies_among_wrong": 0.45945770536672953,
+   "negation_added_or_lost": 0.03452390064795341,
+   "intent_right": 0.6790987157499185,
+   "intent_right_sentence_unknown": 0.6199075522332526,
+   "error_by_number_of_glosses": {
+    "2-3": 0.6242659139932994,
+    "4+": 0.3740475788525928
+   }
+  },
+  "gloss": {
+   "gloss_error_rate": 0.42258932172825364,
+   "sentences_right": 0.1387828668408484,
+   "copies_among_wrong": 0.40952294625292573,
+   "negation_added_or_lost": 0.04153883021327839,
+   "intent_right": 0.6878079326032968,
+   "intent_right_sentence_unknown": 0.6625158892514558,
+   "error_by_number_of_glosses": {
+    "2-3": 0.5226504199366653,
+    "4+": 0.3623879619469221
+   }
+  },
+  "conv": {
+   "gloss_error_rate": 0.43443374682732266,
+   "sentences_right": 0.1607597185447972,
+   "copies_among_wrong": 0.3179220175637405,
+   "negation_added_or_lost": 0.022555048095323146,
+   "intent_right": 0.7103058476471497,
+   "intent_right_sentence_unknown": 0.640852325927692,
+   "error_by_number_of_glosses": {
+    "2-3": 0.529919913717931,
+    "4+": 0.3726395805782992
+   }
+  }
+ },
+ "known_sentences": {
+  "base": {
+   "gloss_error_rate": 0.11846901579586877,
+   "sentences_right": 0.7258215962441315,
+   "copies_among_wrong": 0.5376712328767124,
+   "negation_added_or_lost": 0.009389671361502348,
+   "intent_right": 0.9023474178403755,
+   "error_by_number_of_glosses": {
+    "1": 0.2909090909090909,
+    "2-3": 0.14778856526429343,
+    "4+": 0.08277511961722488
+   }
+  },
+  "concat": {
+   "gloss_error_rate": 0.100546780072904,
+   "sentences_right": 0.780281690140845,
+   "copies_among_wrong": 0.5854700854700855,
+   "negation_added_or_lost": 0.010328638497652582,
+   "intent_right": 0.9164319248826291,
+   "error_by_number_of_glosses": {
+    "1": 0.27636363636363637,
+    "2-3": 0.1111111111111111,
+    "4+": 0.07272727272727272
+   }
+  },
+  "gloss": {
+   "gloss_error_rate": 0.09811664641555286,
+   "sentences_right": 0.784037558685446,
+   "copies_among_wrong": 0.5043478260869565,
+   "negation_added_or_lost": 0.007511737089201878,
+   "intent_right": 0.9220657276995305,
+   "error_by_number_of_glosses": {
+    "1": 0.24,
+    "2-3": 0.10787486515641856,
+    "4+": 0.07511961722488038
+   }
+  },
+  "conv": {
+   "gloss_error_rate": 0.3040704738760632,
+   "sentences_right": 0.4347417840375587,
+   "copies_among_wrong": 0.20431893687707642,
+   "negation_added_or_lost": 0.0215962441314554,
+   "intent_right": 0.7821596244131456,
+   "error_by_number_of_glosses": {
+    "1": 0.4727272727272727,
+    "2-3": 0.31283710895361383,
+    "4+": 0.27799043062200957
+   }
+  }
+ },
+ "folds": {
+  "base": [
+   {
+    "gloss_error_rate": 0.45098039215686275,
+    "sentences_right": 0.11688311688311688,
+    "copies_among_wrong": 0.41386554621848737,
+    "negation_added_or_lost": 0.061224489795918366,
+    "intent_right": 0.660482374768089,
+    "intent_right_sentence_unknown": 0.6419294990723562,
+    "error_by_number_of_glosses": {
+     "2-3": 0.7187112763320942,
+     "4+": 0.25092592592592594
+    }
+   },
+   {
+    "gloss_error_rate": 0.5041666666666667,
+    "sentences_right": 0.045098039215686274,
+    "copies_among_wrong": 0.3942505133470226,
+    "negation_added_or_lost": 0.01568627450980392,
+    "intent_right": 0.5941176470588235,
+    "intent_right_sentence_unknown": 0.5705882352941176,
+    "error_by_number_of_glosses": {
+     "2-3": 0.665,
+     "4+": 0.43106060606060603
+    }
+   },
+   {
+    "gloss_error_rate": 0.5334008097165992,
+    "sentences_right": 0.029469548133595286,
+    "copies_among_wrong": 0.5384615384615384,
+    "negation_added_or_lost": 0.05893909626719057,
+    "intent_right": 0.6149312377210217,
+    "intent_right_sentence_unknown": 0.5893909626719057,
+    "error_by_number_of_glosses": {
+     "2-3": 0.6388888888888888,
+     "4+": 0.4937325905292479
+    }
+   }
+  ],
+  "concat": [
+   {
+    "gloss_error_rate": 0.442501324854266,
+    "sentences_right": 0.15769944341372913,
+    "copies_among_wrong": 0.40748898678414097,
+    "negation_added_or_lost": 0.07606679035250463,
+    "intent_right": 0.6456400742115028,
+    "intent_right_sentence_unknown": 0.5269016697588126,
+    "error_by_number_of_glosses": {
+     "2-3": 0.6220570012391574,
+     "4+": 0.30833333333333335
+    }
+   },
+   {
+    "gloss_error_rate": 0.478125,
+    "sentences_right": 0.060784313725490195,
+    "copies_among_wrong": 0.407098121085595,
+    "negation_added_or_lost": 0.0,
+    "intent_right": 0.6470588235294118,
+    "intent_right_sentence_unknown": 0.5941176470588235,
+    "error_by_number_of_glosses": {
+     "2-3": 0.6266666666666667,
+     "4+": 0.4106060606060606
+    }
+   },
+   {
+    "gloss_error_rate": 0.46356275303643724,
+    "sentences_right": 0.04518664047151277,
+    "copies_among_wrong": 0.5637860082304527,
+    "negation_added_or_lost": 0.0275049115913556,
+    "intent_right": 0.7445972495088409,
+    "intent_right_sentence_unknown": 0.7387033398821218,
+    "error_by_number_of_glosses": {
+     "2-3": 0.6240740740740741,
+     "4+": 0.4032033426183844
+    }
+   }
+  ],
+  "gloss": [
+   {
+    "gloss_error_rate": 0.4764175940646529,
+    "sentences_right": 0.09647495361781076,
+    "copies_among_wrong": 0.37166324435318276,
+    "negation_added_or_lost": 0.05194805194805195,
+    "intent_right": 0.7346938775510204,
+    "intent_right_sentence_unknown": 0.7235621521335807,
+    "error_by_number_of_glosses": {
+     "2-3": 0.6468401486988847,
+     "4+": 0.3490740740740741
+    }
+   },
+   {
+    "gloss_error_rate": 0.3697916666666667,
+    "sentences_right": 0.1843137254901961,
+    "copies_among_wrong": 0.2932692307692308,
+    "negation_added_or_lost": 0.011764705882352941,
+    "intent_right": 0.6764705882352942,
+    "intent_right_sentence_unknown": 0.6313725490196078,
+    "error_by_number_of_glosses": {
+     "2-3": 0.4266666666666667,
+     "4+": 0.34393939393939393
+    }
+   },
+   {
+    "gloss_error_rate": 0.4215587044534413,
+    "sentences_right": 0.13555992141453832,
+    "copies_among_wrong": 0.5636363636363636,
+    "negation_added_or_lost": 0.060903732809430254,
+    "intent_right": 0.6522593320235757,
+    "intent_right_sentence_unknown": 0.6326129666011788,
+    "error_by_number_of_glosses": {
+     "2-3": 0.49444444444444446,
+     "4+": 0.39415041782729804
+    }
+   }
+  ],
+  "conv": [
+   {
+    "gloss_error_rate": 0.45204027556968734,
+    "sentences_right": 0.11131725417439703,
+    "copies_among_wrong": 0.34029227557411273,
+    "negation_added_or_lost": 0.05194805194805195,
+    "intent_right": 0.7217068645640075,
+    "intent_right_sentence_unknown": 0.62708719851577,
+    "error_by_number_of_glosses": {
+     "2-3": 0.6517967781908303,
+     "4+": 0.30277777777777776
+    }
+   },
+   {
+    "gloss_error_rate": 0.43020833333333336,
+    "sentences_right": 0.1803921568627451,
+    "copies_among_wrong": 0.20813397129186603,
+    "negation_added_or_lost": 0.0,
+    "intent_right": 0.711764705882353,
+    "intent_right_sentence_unknown": 0.6058823529411764,
+    "error_by_number_of_glosses": {
+     "2-3": 0.475,
+     "4+": 0.40984848484848485
+    }
+   },
+   {
+    "gloss_error_rate": 0.42105263157894735,
+    "sentences_right": 0.1905697445972495,
+    "copies_among_wrong": 0.4053398058252427,
+    "negation_added_or_lost": 0.015717092337917484,
+    "intent_right": 0.6974459724950884,
+    "intent_right_sentence_unknown": 0.6895874263261297,
+    "error_by_number_of_glosses": {
+     "2-3": 0.46296296296296297,
+     "4+": 0.4052924791086351
+    }
+   }
+  ]
+ },
+ "differences_new_sentences": {
+  "concat - base": {
+   "mean": -0.034786263549808405,
+   "ci95": [
+    -0.07868041949501696,
+    0.007134494636479682
+   ]
+  },
+  "gloss - base": {
+   "mean": -0.07359330111845586,
+   "ci95": [
+    -0.12068682359766181,
+    -0.03401603607654229
+   ]
+  },
+  "conv - base": {
+   "mean": -0.061748876019386834,
+   "ci95": [
+    -0.11333727603442106,
+    -0.016857410449469406
+   ]
+  },
+  "gloss - concat": {
+   "mean": -0.03880703756864745,
+   "ci95": [
+    -0.08716314716470258,
+    0.006866731213462826
+   ]
+  },
+  "conv - concat": {
+   "mean": -0.02696261246957843,
+   "ci95": [
+    -0.076994913597775,
+    0.025529086268682374
+   ]
+  }
+ }
+}

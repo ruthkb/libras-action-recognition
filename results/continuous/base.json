@@ -1,0 +1,757 @@
+{
+ "dataset": "LIBRAS-EQT-UECE (Zenodo 21398895, CC BY-NC 4.0), landmarks",
+ "targets": "Portuguese words from label_char (the release has no Libras glosses)",
+ "n_recordings": 5335,
+ "missing_landmarks": 0,
+ "hand_only_recordings": 12,
+ "env": {
+  "python": "3.12.16",
+  "torch": "2.16.0+cu132",
+  "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+  "vram_gb": 3.7
+ },
+ "settings": {
+  "root": "data/uece",
+  "splits": "unseen3,official",
+  "tag": "base",
+  "target": "words",
+  "context": "bigru",
+  "concat_prob": 0.0,
+  "concat_max": 3,
+  "time_mask": 0.0,
+  "epochs": 100,
+  "batch_size": 32,
+  "lr": 0.001,
+  "dim": 192,
+  "hidden": 192,
+  "layers": 2,
+  "eval_every": 5,
+  "patience": 30,
+  "beam": 10,
+  "no_face": false,
+  "device": "auto",
+  "no_amp": false,
+  "threads": 2,
+  "workers": 0,
+  "max_cpu_temp": 90.0,
+  "max_gpu_temp": 83.0,
+  "seed": 0,
+  "no_fetch": false,
+  "out": "results/continuous/base.json"
+ },
+ "splits": {
+  "unseen-0": {
+   "n_train": 4502,
+   "n_dev": 294,
+   "n_test": 539,
+   "vocab": 166,
+   "params": 1642727,
+   "best_epoch": 70,
+   "dev_wer_greedy": 0.7098765432098766,
+   "train_seconds": 1949,
+   "eval_seconds": 21,
+   "test": {
+    "wer_greedy": 0.5404101326899879,
+    "sentence_error_greedy": 0.9517625231910947,
+    "wer_greedy_multiword": 0.5404101326899879,
+    "wer_content_greedy": 0.46740858505564387,
+    "wer_beam": 0.5355850422195416,
+    "phrase_list_acc": 0.20593692022263452,
+    "phrase_list_wer": 0.4752714113389626,
+    "nearest_label_acc_greedy": 0.20408163265306123,
+    "intent_acc_phrase_list": 0.5862708719851577,
+    "intent_acc_nearest_greedy": 0.6326530612244898,
+    "examples": [
+     {
+      "ref": "alterar data de vencimento",
+      "greedy": "mudar vencimento da minha conta"
+     },
+     {
+      "ref": "eu quero pagar as minhas faturas em aberto",
+      "greedy": "eu quero pagar todas as minhas fatura"
+     },
+     {
+      "ref": "eu quero pagar com o cartão de crédito",
+      "greedy": "eu quero alterar a cartão de crédito"
+     },
+     {
+      "ref": "eu quero ver",
+      "greedy": "sei"
+     },
+     {
+      "ref": "não quero obrigado",
+      "greedy": "não solicitar"
+     },
+     {
+      "ref": "quero alterar a forma de pagamento para pix",
+      "greedy": "eu quero alterar a forma de pagamento da pix"
+     },
+     {
+      "ref": "sim quero mudar",
+      "greedy": "sim não sim não mudar"
+     },
+     {
+      "ref": "energia oscilando",
+      "greedy": "energia oscilar"
+     },
+     {
+      "ref": "eu quero cadastrar meu whatsapp",
+      "greedy": "eu quero cadastrar meu whatsapp"
+     },
+     {
+      "ref": "mudar a forma de pagamento",
+      "greedy": "eu quero minha pix"
+     },
+     {
+      "ref": "eu quero pagar com o cartão de crédito",
+      "greedy": "eu quero a forma cartão de crédito"
+     },
+     {
+      "ref": "escolher vencimento para o dia 01",
+      "greedy": "escolher vencimento para o dia 15"
+     },
+     {
+      "ref": "oi eu quero religar minha luz",
+      "greedy": "oi eu quero religar minha luz de volta"
+     },
+     {
+      "ref": "sim confirmo",
+      "greedy": "sim está certo"
+     },
+     {
+      "ref": "quero alterar a forma de pagamento para pix",
+      "greedy": "eu quero pagar todas as minhas aberto"
+     }
+    ],
+    "n": 539
+   },
+   "history": [
+    {
+     "epoch": 5,
+     "loss": 3.0994644607816424,
+     "dev_wer": 0.9459876543209876
+    },
+    {
+     "epoch": 10,
+     "loss": 0.6292582780122757,
+     "dev_wer": 0.8680555555555556
+    },
+    {
+     "epoch": 15,
+     "loss": 0.2649507886064904,
+     "dev_wer": 0.7862654320987654
+    },
+    {
+     "epoch": 20,
+     "loss": 0.18326155051056828,
+     "dev_wer": 0.7878086419753086
+    },
+    {
+     "epoch": 25,
+     "loss": 0.11646224732643791,
+     "dev_wer": 0.7746913580246914
+    },
+    {
+     "epoch": 30,
+     "loss": 0.09029543429080929,
+     "dev_wer": 0.7739197530864198
+    },
+    {
+     "epoch": 35,
+     "loss": 0.06460753452099327,
+     "dev_wer": 0.7962962962962963
+    },
+    {
+     "epoch": 40,
+     "loss": 0.040237311405196256,
+     "dev_wer": 0.7739197530864198
+    },
+    {
+     "epoch": 45,
+     "loss": 0.029164731880051215,
+     "dev_wer": 0.7415123456790124
+    },
+    {
+     "epoch": 50,
+     "loss": 0.02190808441955596,
+     "dev_wer": 0.7515432098765432
+    },
+    {
+     "epoch": 55,
+     "loss": 0.02423509428127935,
+     "dev_wer": 0.7615740740740741
+    },
+    {
+     "epoch": 60,
+     "loss": 0.008257488462757985,
+     "dev_wer": 0.7554012345679012
+    },
+    {
+     "epoch": 65,
+     "loss": 0.013561760231303717,
+     "dev_wer": 0.7337962962962963
+    },
+    {
+     "epoch": 70,
+     "loss": 0.013064654738991521,
+     "dev_wer": 0.7098765432098766
+    },
+    {
+     "epoch": 75,
+     "loss": 0.003789859705388413,
+     "dev_wer": 0.7222222222222222
+    },
+    {
+     "epoch": 80,
+     "loss": 0.0036950829166536485,
+     "dev_wer": 0.716820987654321
+    },
+    {
+     "epoch": 85,
+     "loss": 0.0031855681653334095,
+     "dev_wer": 0.7283950617283951
+    },
+    {
+     "epoch": 90,
+     "loss": 0.0027971425634210133,
+     "dev_wer": 0.7268518518518519
+    },
+    {
+     "epoch": 95,
+     "loss": 0.002757791966307975,
+     "dev_wer": 0.7260802469135802
+    },
+    {
+     "epoch": 100,
+     "loss": 0.0030279354542601922,
+     "dev_wer": 0.7268518518518519
+    }
+   ],
+   "peak_vram_mb": 190
+  },
+  "unseen-1": {
+   "n_train": 4555,
+   "n_dev": 270,
+   "n_test": 510,
+   "vocab": 166,
+   "params": 1642727,
+   "best_epoch": 60,
+   "dev_wer_greedy": 0.6,
+   "train_seconds": 1759,
+   "eval_seconds": 29,
+   "test": {
+    "wer_greedy": 0.5434599156118144,
+    "sentence_error_greedy": 0.9862745098039216,
+    "wer_greedy_multiword": 0.5434599156118144,
+    "wer_content_greedy": 0.5244791666666667,
+    "wer_beam": 0.539662447257384,
+    "phrase_list_acc": 0.17450980392156862,
+    "phrase_list_wer": 0.4831223628691983,
+    "nearest_label_acc_greedy": 0.1392156862745098,
+    "intent_acc_phrase_list": 0.6490196078431373,
+    "intent_acc_nearest_greedy": 0.6254901960784314,
+    "examples": [
+     {
+      "ref": "alterar data de vencimento",
+      "greedy": "mudar vencimento da conta"
+     },
+     {
+      "ref": "cadastrar conta digital",
+      "greedy": "conta digital"
+     },
+     {
+      "ref": "religar a luz",
+      "greedy": "religação a oscilar"
+     },
+     {
+      "ref": "cadastrar meu whatsapp",
+      "greedy": "whatsapp"
+     },
+     {
+      "ref": "sim eu quero",
+      "greedy": "mudar"
+     },
+     {
+      "ref": "eu quero pagar todas as minhas faturas em aberto",
+      "greedy": "eu quero pagar as e-mail"
+     },
+     {
+      "ref": "religar com urgência",
+      "greedy": "religação oscilando"
+     },
+     {
+      "ref": "dia 30",
+      "greedy": "cpf ou 30"
+     },
+     {
+      "ref": "eu quero pagar com o pix",
+      "greedy": "eu quero a forma de pagamento"
+     },
+     {
+      "ref": "alterar data de vencimento",
+      "greedy": "mudar data vencimento da 10"
+     },
+     {
+      "ref": "quero mudar para o dia 01",
+      "greedy": "quero mudar para o dia 10"
+     },
+     {
+      "ref": "religar com urgência",
+      "greedy": "religação oscilando"
+     },
+     {
+      "ref": "alterar data de vencimento",
+      "greedy": "mudar escolher vencimento da fatura"
+     },
+     {
+      "ref": "quero mudar para o dia 01",
+      "greedy": "quero mudar para o dia 10"
+     },
+     {
+      "ref": "religar com urgência",
+      "greedy": "religação comum"
+     }
+    ],
+    "n": 510
+   },
+   "history": [
+    {
+     "epoch": 5,
+     "loss": 3.1780192801650142,
+     "dev_wer": 0.9397849462365592
+    },
+    {
+     "epoch": 10,
+     "loss": 0.6467528043078704,
+     "dev_wer": 0.6666666666666666
+    },
+    {
+     "epoch": 15,
+     "loss": 0.27384461200153326,
+     "dev_wer": 0.6365591397849463
+    },
+    {
+     "epoch": 20,
+     "loss": 0.18433009135261388,
+     "dev_wer": 0.6505376344086021
+    },
+    {
+     "epoch": 25,
+     "loss": 0.13373072293232863,
+     "dev_wer": 0.6795698924731183
+    },
+    {
+     "epoch": 30,
+     "loss": 0.0885652057354299,
+     "dev_wer": 0.6623655913978495
+    },
+    {
+     "epoch": 35,
+     "loss": 0.07025440361245837,
+     "dev_wer": 0.6301075268817204
+    },
+    {
+     "epoch": 40,
+     "loss": 0.06785630255045605,
+     "dev_wer": 0.6236559139784946
+    },
+    {
+     "epoch": 45,
+     "loss": 0.050390729341249337,
+     "dev_wer": 0.6225806451612903
+    },
+    {
+     "epoch": 50,
+     "loss": 0.02471939964190414,
+     "dev_wer": 0.6419354838709678
+    },
+    {
+     "epoch": 55,
+     "loss": 0.02753275733123022,
+     "dev_wer": 0.6161290322580645
+    },
+    {
+     "epoch": 60,
+     "loss": 0.01981277517198821,
+     "dev_wer": 0.6
+    },
+    {
+     "epoch": 65,
+     "loss": 0.01488227992684213,
+     "dev_wer": 0.6387096774193548
+    },
+    {
+     "epoch": 70,
+     "loss": 0.010546521772507539,
+     "dev_wer": 0.610752688172043
+    },
+    {
+     "epoch": 75,
+     "loss": 0.006313276144103672,
+     "dev_wer": 0.6096774193548387
+    },
+    {
+     "epoch": 80,
+     "loss": 0.005102163523396241,
+     "dev_wer": 0.621505376344086
+    },
+    {
+     "epoch": 85,
+     "loss": 0.004353358982742476,
+     "dev_wer": 0.6182795698924731
+    },
+    {
+     "epoch": 90,
+     "loss": 0.003888001293681798,
+     "dev_wer": 0.613978494623656
+    }
+   ],
+   "peak_vram_mb": 234
+  },
+  "unseen-2": {
+   "n_train": 4532,
+   "n_dev": 294,
+   "n_test": 509,
+   "vocab": 166,
+   "params": 1642727,
+   "best_epoch": 15,
+   "dev_wer_greedy": 0.5754147812971342,
+   "train_seconds": 1342,
+   "eval_seconds": 9,
+   "test": {
+    "wer_greedy": 0.5602759622367466,
+    "sentence_error_greedy": 0.9960707269155207,
+    "wer_greedy_multiword": 0.5602759622367466,
+    "wer_content_greedy": 0.5364372469635628,
+    "wer_beam": 0.5570079883805374,
+    "phrase_list_acc": 0.04518664047151277,
+    "phrase_list_wer": 0.546477850399419,
+    "nearest_label_acc_greedy": 0.09037328094302555,
+    "intent_acc_phrase_list": 0.6404715127701375,
+    "intent_acc_nearest_greedy": 0.6326129666011788,
+    "examples": [
+     {
+      "ref": "a energia caiu na casa toda",
+      "greedy": "cair"
+     },
+     {
+      "ref": "cadastrar conta digital",
+      "greedy": "modificar conta digital"
+     },
+     {
+      "ref": "alterar o dia da fatura",
+      "greedy": "mudar para o dia"
+     },
+     {
+      "ref": "cadastrar um e-mail",
+      "greedy": "cadastrar e-mail"
+     },
+     {
+      "ref": "eu quero pagar todas as minhas faturas em aberto",
+      "greedy": "eu quero pagar conta"
+     },
+     {
+      "ref": "quero alterar a forma de pagamento para cartão de crédito",
+      "greedy": "quero alterar a o cartão de crédito"
+     },
+     {
+      "ref": "escolher vencimento para o dia 30",
+      "greedy": "escolher vencimento para o dia 15"
+     },
+     {
+      "ref": "quero mudar para o dia 10",
+      "greedy": "quero mudar para o dia 30"
+     },
+     {
+      "ref": "religar com urgência",
+      "greedy": "religar a energia energia"
+     },
+     {
+      "ref": "quero alterar a forma de pagamento para cartão de débito",
+      "greedy": "quero alterar a o com o cartão de débito"
+     },
+     {
+      "ref": "cadastrar meu whatsapp",
+      "greedy": "digital"
+     },
+     {
+      "ref": "quero alterar a forma de pagamento para cartão de crédito",
+      "greedy": "quero alterar com o o cartão de crédito"
+     },
+     {
+      "ref": "faltou energia em toda a minha rua",
+      "greedy": "estou energia energia fraca"
+     },
+     {
+      "ref": "alterar o dia da fatura",
+      "greedy": "modificar mudar para o 30"
+     },
+     {
+      "ref": "não não quero mudar",
+      "greedy": "sim mais da mudar"
+     }
+    ],
+    "n": 509
+   },
+   "history": [
+    {
+     "epoch": 5,
+     "loss": 3.1523330127093807,
+     "dev_wer": 0.8733031674208145
+    },
+    {
+     "epoch": 10,
+     "loss": 0.70043316715998,
+     "dev_wer": 0.7692307692307693
+    },
+    {
+     "epoch": 15,
+     "loss": 0.28954569704777805,
+     "dev_wer": 0.5754147812971342
+    },
+    {
+     "epoch": 20,
+     "loss": 0.19650055785128412,
+     "dev_wer": 0.6432880844645551
+    },
+    {
+     "epoch": 25,
+     "loss": 0.14259465703251936,
+     "dev_wer": 0.6108597285067874
+    },
+    {
+     "epoch": 30,
+     "loss": 0.08768564775744651,
+     "dev_wer": 0.581447963800905
+    },
+    {
+     "epoch": 35,
+     "loss": 0.07977428909800682,
+     "dev_wer": 0.6447963800904978
+    },
+    {
+     "epoch": 40,
+     "loss": 0.05697660983361779,
+     "dev_wer": 0.5965309200603318
+    },
+    {
+     "epoch": 45,
+     "loss": 0.04240105808745568,
+     "dev_wer": 0.6327300150829562
+    }
+   ],
+   "peak_vram_mb": 230
+  },
+  "official": {
+   "n_train": 3202,
+   "n_dev": 1068,
+   "n_test": 1065,
+   "vocab": 166,
+   "params": 1642727,
+   "best_epoch": 70,
+   "dev_wer_greedy": 0.1201329534662868,
+   "train_seconds": 2042,
+   "eval_seconds": 19,
+   "test": {
+    "wer_greedy": 0.12717313646106215,
+    "sentence_error_greedy": 0.29014084507042254,
+    "wer_greedy_multiword": 0.11221374045801527,
+    "single_sign_acc_greedy": 0.7434944237918215,
+    "wer_content_greedy": 0.12332928311057108,
+    "wer_beam": 0.12622052869730888,
+    "phrase_list_acc": 0.819718309859155,
+    "phrase_list_wer": 0.09359371278875923,
+    "nearest_label_acc_greedy": 0.812206572769953,
+    "intent_acc_phrase_list": 0.9051643192488263,
+    "intent_acc_nearest_greedy": 0.9023474178403755,
+    "examples": [
+     {
+      "ref": "anterior",
+      "greedy": "página anterior"
+     },
+     {
+      "ref": "já paguei as faturas",
+      "greedy": "já paguei as faturas"
+     },
+     {
+      "ref": "energia está instável",
+      "greedy": "energia está instável"
+     },
+     {
+      "ref": "oscilar",
+      "greedy": "oscilar"
+     },
+     {
+      "ref": "poste",
+      "greedy": "oscilar"
+     },
+     {
+      "ref": "eu quero ver",
+      "greedy": "outro dia"
+     },
+     {
+      "ref": "receber pelo e-mail",
+      "greedy": "receber pelo e-mail"
+     },
+     {
+      "ref": "eu quero registrar a falta de energia",
+      "greedy": "eu quero registrar a energia energia"
+     },
+     {
+      "ref": "já",
+      "greedy": "raio"
+     },
+     {
+      "ref": "dia 01",
+      "greedy": "dia 01"
+     },
+     {
+      "ref": "a luz oscilou por mais de sete dias",
+      "greedy": "a luz oscilou por mais de sete dias"
+     },
+     {
+      "ref": "rua",
+      "greedy": "rua"
+     },
+     {
+      "ref": "minha luz está fraca",
+      "greedy": "minha luz está fraca"
+     },
+     {
+      "ref": "não sei",
+      "greedy": "não sei"
+     },
+     {
+      "ref": "eu já paguei tudo",
+      "greedy": "eu já tudo"
+     }
+    ],
+    "n": 1065
+   },
+   "history": [
+    {
+     "epoch": 5,
+     "loss": 3.758632011413574,
+     "dev_wer": 0.9235517568850902
+    },
+    {
+     "epoch": 10,
+     "loss": 1.0139476668834686,
+     "dev_wer": 0.443019943019943
+    },
+    {
+     "epoch": 15,
+     "loss": 0.33667764157056806,
+     "dev_wer": 0.23100664767331433
+    },
+    {
+     "epoch": 20,
+     "loss": 0.18743802227079867,
+     "dev_wer": 0.21130104463437796
+    },
+    {
+     "epoch": 25,
+     "loss": 0.1128052919730544,
+     "dev_wer": 0.16856600189933524
+    },
+    {
+     "epoch": 30,
+     "loss": 0.09985282082110643,
+     "dev_wer": 0.16381766381766383
+    },
+    {
+     "epoch": 35,
+     "loss": 0.058300164481624964,
+     "dev_wer": 0.16737891737891739
+    },
+    {
+     "epoch": 40,
+     "loss": 0.055155770871788266,
+     "dev_wer": 0.1600189933523267
+    },
+    {
+     "epoch": 45,
+     "loss": 0.027182173081673682,
+     "dev_wer": 0.15455840455840456
+    },
+    {
+     "epoch": 50,
+     "loss": 0.02001877057366073,
+     "dev_wer": 0.14102564102564102
+    },
+    {
+     "epoch": 55,
+     "loss": 0.02191852791700512,
+     "dev_wer": 0.14957264957264957
+    },
+    {
+     "epoch": 60,
+     "loss": 0.018579073826549573,
+     "dev_wer": 0.12939221272554605
+    },
+    {
+     "epoch": 65,
+     "loss": 0.009421719739912078,
+     "dev_wer": 0.13580246913580246
+    },
+    {
+     "epoch": 70,
+     "loss": 0.006707692185300402,
+     "dev_wer": 0.1201329534662868
+    },
+    {
+     "epoch": 75,
+     "loss": 0.006631190745974891,
+     "dev_wer": 0.1298670465337132
+    },
+    {
+     "epoch": 80,
+     "loss": 0.005251455148099922,
+     "dev_wer": 0.12488129154795821
+    },
+    {
+     "epoch": 85,
+     "loss": 0.005090685309842229,
+     "dev_wer": 0.12440645773979107
+    },
+    {
+     "epoch": 90,
+     "loss": 0.004580848690238781,
+     "dev_wer": 0.12321937321937322
+    },
+    {
+     "epoch": 95,
+     "loss": 0.005141215658222791,
+     "dev_wer": 0.12393162393162394
+    },
+    {
+     "epoch": 100,
+     "loss": 0.003996079847274814,
+     "dev_wer": 0.12345679012345678
+    }
+   ],
+   "peak_vram_mb": 225
+  }
+ },
+ "unseen_folds": {
+  "folds": [
+   "unseen-0",
+   "unseen-1",
+   "unseen-2"
+  ],
+  "wer_greedy_mean": 0.5480486701795163,
+  "wer_greedy_std": 0.008735189265538594
+ },
+ "heat": {
+  "pauses": 140,
+  "paused_seconds": 3585,
+  "peak_cpu_c": 100.0,
+  "peak_gpu_c": 73.0,
+  "limits_c": {
+   "cpu": 90.0,
+   "gpu": 83.0
+  }
+ }
+}
